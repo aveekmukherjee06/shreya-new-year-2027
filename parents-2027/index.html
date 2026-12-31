@@ -1,0 +1,512 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Happy New Year 2027 — Maa & Baba 🙏 | Shri Krishna's Blessings</title>
+  <meta name="description" content="A devotional New Year 2027 keepsake for Maa & Baba — filled with Shri Krishna's blessings, Sanskrit shlokas, flute melodies, and heartfelt gratitude." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Noto+Sans+Devanagari:wght@400;500;600;700&family=Outfit:wght@300;400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🪷</text></svg>" />
+</head>
+<body class="entry-locked">
+  <!-- Ambient Canvas for floating particles -->
+  <canvas id="ambientCanvas" aria-hidden="true"></canvas>
+  <div id="petalLayer" aria-hidden="true"></div>
+
+  <!-- ================================================================
+       DIVINE ENTRY — LOTUS BLOOM
+  ================================================================= -->
+  <div class="divine-entry" id="divineEntry" role="dialog" aria-modal="true" aria-label="Welcome to 2027 with Shri Krishna's Blessings">
+    <div class="lotus-bg" aria-hidden="true">
+      <div class="lotus-petal p1"></div>
+      <div class="lotus-petal p2"></div>
+      <div class="lotus-petal p3"></div>
+      <div class="lotus-petal p4"></div>
+      <div class="lotus-petal p5"></div>
+      <div class="lotus-petal p6"></div>
+      <div class="lotus-petal p7"></div>
+      <div class="lotus-petal p8"></div>
+    </div>
+    <div class="entry-inner">
+      <div class="divine-symbol" aria-hidden="true">
+        <svg viewBox="0 0 120 120" width="100" height="100">
+          <defs>
+            <linearGradient id="fluteGrad" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#FFD700"/>
+              <stop offset="50%" stop-color="#F4A460"/>
+              <stop offset="100%" stop-color="#DAA520"/>
+            </linearGradient>
+            <linearGradient id="peacockGrad" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#00B4D8"/>
+              <stop offset="50%" stop-color="#0077B6"/>
+              <stop offset="100%" stop-color="#03045E"/>
+            </linearGradient>
+          </defs>
+          <!-- Flute -->
+          <path d="M60 15 Q60 15 60 105" stroke="url(#fluteGrad)" stroke-width="6" fill="none" stroke-linecap="round"/>
+          <!-- Peacock feather -->
+          <ellipse cx="60" cy="35" rx="18" ry="28" fill="url(#peacockGrad)" opacity="0.9"/>
+          <ellipse cx="60" cy="32" rx="10" ry="16" fill="#03045E"/>
+          <ellipse cx="60" cy="30" rx="5" ry="8" fill="#FFD700"/>
+          <circle cx="60" cy="29" r="2.5" fill="#00B4D8"/>
+        </svg>
+      </div>
+      <span class="entry-kicker mono">शुभ नव वर्ष २०२७</span>
+      <h1 class="entry-heading">For <span class="serif-it">Maa & Baba</span></h1>
+      <p class="entry-desc">With Shri Krishna's eternal blessings, love, and gratitude</p>
+      <button class="btn-divine" id="enterBtn">
+        <span>Receive Blessings</span>
+        <span aria-hidden="true">🪷</span>
+      </button>
+      <span class="entry-sub mono">TAP TO BLOOM THE LOTUS & HEAR THE FLUTE</span>
+    </div>
+  </div>
+
+  <!-- Floating Glass Nav -->
+  <header class="glass-nav">
+    <a href="#hero" class="brand">
+      <span class="brand-lotus">🪷</span>
+      <span>Maa & Baba · 2027</span>
+    </a>
+    <div class="nav-track"><div class="nav-fill" id="navFill"></div></div>
+    <div class="nav-btns">
+      <button class="pill-btn" id="navPetalBtn" title="Lotus Petal Shower">🪷 <span class="hide-sm">Petals</span></button>
+      <button class="pill-btn" id="navFluteBtn" title="Flute Blessing">🎵 <span class="hide-sm">Flute</span></button>
+      <button class="pill-btn accent" id="openMenuBtn" aria-expanded="false" aria-controls="sideMenu">Menu</button>
+    </div>
+  </header>
+
+  <!-- Slide-out Menu -->
+  <div class="menu-shade" id="menuShade" hidden></div>
+  <aside class="side-menu" id="sideMenu" hidden aria-label="Section menu">
+    <div class="menu-top">
+      <div>
+        <span class="mono kicker">श्री कृष्णार्पणमस्तु</span>
+        <h3>Navigate</h3>
+      </div>
+      <button class="close-x" id="closeMenuBtn" aria-label="Close menu">✕</button>
+    </div>
+    <nav class="menu-links" id="menuLinks"></nav>
+  </aside>
+
+  <main>
+    <!-- ================================================================
+         01. DIVINE HERO — KRISHNA'S ABODE
+    ================================================================= -->
+    <section id="hero" class="hero sec-track" data-title="Divine Welcome">
+      <div class="aura aura-1" aria-hidden="true"></div>
+      <div class="aura aura-2" aria-hidden="true"></div>
+      <div class="container hero-layout">
+        <div class="hero-text reveal visible">
+          <span class="badge-divine mono">✦ श्री कृष्ण शरणम् मम ✦</span>
+          <h1 class="hero-title">
+            Blessed New Year<br />
+            <span class="serif-it grad-text">Maa & Baba</span>
+            <span class="hero-lotus" aria-hidden="true">🪷</span>
+          </h1>
+          <p class="hero-lead">
+            As the calendar turns, our prayer remains constant — may Shri Krishna's flute forever guide your steps, His peacock feather shield you from all shadows, and His lotus feet be your eternal refuge.
+          </p>
+          <div class="cta-row">
+            <a href="#message" class="btn-main">Read Our Prayer 💌</a>
+            <button class="btn-saffron" id="heroPetalBtn">🪷 Lotus Shower</button>
+            <button class="btn-glass" id="heroFluteBtn">🎵 Flute Melody</button>
+          </div>
+          <div class="hero-chips mono">
+            <span>FOR: Maa & Baba</span>
+            <span>·</span>
+            <span>THEME: Divine Grace 2027</span>
+            <span>·</span>
+            <span>ॐ नमो भगवते वासुदेवाय</span>
+          </div>
+        </div>
+
+        <div class="hero-shrine-wrap reveal visible">
+          <div class="shrine-ring ring-1" aria-hidden="true"></div>
+          <div class="shrine-ring ring-2" aria-hidden="true"></div>
+          <div class="shrine-card">
+            <div class="shrine-deity">🕉️</div>
+            <p class="sanskrit shrine-shlok">कृष्णाय वासुदेवाय हरये परमात्मने<br>प्रणतः क्लेशनाशाय गोविन्दाय नमो नमः</p>
+            <span class="mono shrine-meta">श्री कृष्ण गोविन्द हरे मुरारे</span>
+            <div class="shrine-virtues">
+              <div><strong>शान्ति</strong><span>Peace</span></div>
+              <div><strong>समृद्धि</strong><span>Prosperity</span></div>
+              <div><strong>भक्ति</strong><span>Devotion</span></div>
+            </div>
+          </div>
+          <div class="float-tag tag-1 sanskrit">शुभमस्तु</div>
+          <div class="float-tag tag-2 mono">DIVINE GRACE 2027</div>
+        </div>
+      </div>
+
+      <div class="divine-ribbon" aria-hidden="true">
+        <div class="ribbon-track">
+          <span>ॐ नमो भगवते वासुदेवाय ✦</span>
+          <span>श्री कृष्ण शरणम् मम ✦</span>
+          <span>जय जय श्री राधे ✦</span>
+          <span>माता-पिता चरणस्पर्श ✦</span>
+          <span>ॐ नमो भगवते वासुदेवाय ✦</span>
+          <span>श्री कृष्ण शरणम् मम ✦</span>
+          <span>जय जय श्री राधे ✦</span>
+          <span>माता-पिता चरणस्पर्श ✦</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         02. AUSPICIOUS COUNTDOWN
+    ================================================================= -->
+    <section id="countdown" class="sec sec-alt sec-track" data-title="Auspicious Countdown">
+      <div class="container narrow center reveal">
+        <span class="sec-pill mono">शुभ मुहूर्त</span>
+        <h2 id="cdTitle">Welcoming <span class="serif-it grad-text">2027</span> with Prayers</h2>
+        <p id="cdSub" class="muted">Each moment brings us closer to another year of His divine grace.</p>
+
+        <div class="cd-row">
+          <div class="cd-box"><span class="cd-num mono" id="dVal">00</span><span class="cd-lbl mono">DAYS</span></div>
+          <div class="cd-box"><span class="cd-num mono" id="hVal">00</span><span class="cd-lbl mono">HOURS</span></div>
+          <div class="cd-box"><span class="cd-num mono" id="mVal">00</span><span class="cd-lbl mono">MINUTES</span></div>
+          <div class="cd-box"><span class="cd-num mono" id="sVal">00</span><span class="cd-lbl mono">SECONDS</span></div>
+        </div>
+
+        <div class="center-actions">
+          <button class="btn-main" id="cdPetalBtn">🪷 Shower Blessings</button>
+          <button class="btn-glass" id="cdFluteBtn">🎵 Play Flute</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         03. HEARTFELT MESSAGE FOR MAA & BABA
+    ================================================================= -->
+    <section id="message" class="sec sec-track" data-title="Our Prayer">
+      <div class="container narrow reveal">
+        <div class="sec-head center">
+          <span class="sec-pill mono">हृदय से प्रार्थना</span>
+          <h2>A Note for <span class="serif-it grad-text">Maa & Baba</span></h2>
+          <p class="muted">Wrapped in gratitude, tied with love, offered at His lotus feet.</p>
+        </div>
+
+        <div class="note-controls">
+          <button class="chip-btn" id="foldNoteBtn">🪷 Fold / Unfold Letter</button>
+          <button class="chip-btn" id="chantBtn">🕉️ Chant Hare Krishna</button>
+        </div>
+
+        <article class="divine-letter" id="divineLetter">
+          <div class="letter-meta mono">शुभ नव वर्ष २०२७ · FOR: MA & BABA</div>
+          <p class="sanscript letter-hi">प्रिय माँ और पिताजी,</p>
+          <div class="letter-copy">
+            <p><span class="glow-a">श्री कृष्ण की असीम कृपा से, आपको नव वर्ष २०२७ की हार्दिक शुभकामनाएं।</span> Your love has been our greatest blessing — more precious than any worldly treasure.</p>
+            <p><span class="glow-b">जीवन के हर मोड़ पर आपका आशीर्वाद ही हमारी ढाल रहा है।</span> Like Shri Krishna guided Arjuna, your wisdom has guided us through every storm.</p>
+            <p><span class="glow-a">इस नए साल में हमारी बस यही प्रार्थना है —</span> may Bihari Ji keep you in the pink of health, fill your days with शान्ति (peace), your nights with सुकून (serenity), and your hearts with भक्ति (devotion).</p>
+            <p><span class="glow-b">आपके चरणों में शीश नवाकर, हम बस यही माँगते हैं —</span> अच्छा स्वास्थ्य, लंबी आयु, और आपके चेहरे पर सदा वही मुस्कान जो हमारे बचपन की सबसे प्यारी याद है।</p>
+            <p class="sanskrit-center">ॐ श्री कृष्णाय नमः • ॐ नमो भगवते वासुदेवाय • जय श्री राधे कृष्ण</p>
+          </div>
+          <div class="letter-foot">
+            <div>
+              <p class="sanscript foot-sm">सदैव आपके चरणों में,</p>
+              <p class="sanscript foot-sig">आपका बेटा • Aveek 🙏</p>
+            </div>
+            <button class="lotus-seal" id="sealLotusBtn" title="Offer at lotus feet">ॐ • २७</button>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         04. SANSKRIT SHLOKAS FOR DAILY CHANTING
+    ================================================================= -->
+    <section id="shlokas" class="sec sec-alt sec-track" data-title="Divine Shlokas">
+      <div class="container reveal">
+        <div class="sec-head center">
+          <span class="sec-pill mono">नित्य पाठ</span>
+          <h2>Daily <span class="serif-it grad-text">Shlokas</span> for 2027</h2>
+          <p class="muted">Tap each card to hear the pronunciation (click to expand)</p>
+        </div>
+        <div class="shloka-grid" id="shlokaGrid"></div>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         05. LOTUS PETAL WISH RELEASE
+    ================================================================= -->
+    <section id="lotusWishes" class="sec sec-track" data-title="Lotus Offerings">
+      <div class="container reveal">
+        <div class="sec-head center">
+          <span class="sec-pill mono">कमल अर्पण</span>
+          <h2>Offer a <span class="serif-it grad-text">Lotus Petal</span></h2>
+          <p class="muted">Write a prayer, wish, or gratitude — watch it bloom at Shri Krishna's feet.</p>
+        </div>
+        <div class="lotus-panel">
+          <form id="lotusForm" class="lotus-form">
+            <textarea id="lotusInput" maxlength="200" placeholder="Write your prayer for Maa & Baba... (offered at Shri Krishna's lotus feet)" rows="3"></textarea>
+            <button type="submit" class="btn-main">🪷 Offer Petal</button>
+          </form>
+          <div class="lotus-pond" id="lotusPond"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         06. DIVINE VIRTUES — MAA & BABA'S QUALITIES
+    ================================================================= -->
+    <section id="virtues" class="sec sec-alt sec-track" data-title="Divine Virtues">
+      <div class="container reveal">
+        <div class="sec-head center">
+          <span class="sec-pill mono">दिव्य गुण</span>
+          <h2>Maa & Baba's <span class="serif-it grad-text">Divine Virtues</span></h2>
+          <p class="muted">Reflections of the Lord's own qualities in you.</p>
+        </div>
+        <div class="virtue-grid">
+          <div class="virtue-card">
+            <div class="virtue-icon">🪷</div>
+            <span class="mono v-tag">VIRTUE 01</span>
+            <h3>करुणा (Compassion)</h3>
+            <p>Like the Lord who rushes to protect His devotees, your hearts have always sheltered us.</p>
+          </div>
+          <div class="virtue-card">
+            <div class="virtue-icon">🎵</div>
+            <span class="mono v-tag">VIRTUE 02</span>
+            <h3>धैर्य (Patience)</h3>
+            <p>Like Shri Krishna's infinite patience with the gopis, you've weathered every storm with grace.</p>
+          </div>
+          <div class="virtue-card">
+            <div class="virtue-icon">🕉️</div>
+            <span class="mono v-tag">VIRTUE 03</span>
+            <h3>श्रद्धा (Faith)</h3>
+            <p>Your unwavering faith has been our anchor — just as the Lord is the anchor of the universe.</p>
+          </div>
+          <div class="virtue-card">
+            <div class="virtue-icon">🤲</div>
+            <span class="mono v-tag">VIRTUE 04</span>
+            <h3>त्याग (Sacrifice)</h3>
+            <p>Like the Lord who gave everything for dharma, you've given us everything selflessly.</p>
+          </div>
+          <div class="virtue-card">
+            <div class="virtue-icon">📿</div>
+            <span class="mono v-tag">VIRTUE 05</span>
+            <h3>ज्ञान (Wisdom)</h3>
+            <p>Your guidance shines like the Gita's wisdom — lighting our path in darkest hours.</p>
+          </div>
+          <div class="virtue-card">
+            <div class="virtue-icon">❤️</div>
+            <span class="mono v-tag">VIRTUE 06</span>
+            <h3>प्रेम (Unconditional Love)</h3>
+            <p>Pure as Radha-Krishna's love — asking nothing, giving everything. Our eternal refuge.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         07. OPEN-WHEN DIVINE ENVELOPES
+    ================================================================= -->
+    <section id="openwhen" class="sec sec-track" data-title="Divine Notes">
+      <div class="container reveal">
+        <div class="sec-head center">
+          <span class="sec-pill mono">दिव्य सन्देश</span>
+          <h2><span class="serif-it grad-text">Open When...</span></h2>
+          <p class="muted">Tap any lotus envelope for a blessing saved just for that moment.</p>
+        </div>
+        <div class="env-grid">
+          <button class="env-tile" data-key="health"><span>🪷</span><strong>For Health & Healing</strong><small class="mono">TAP TO OPEN</small></button>
+          <button class="env-tile" data-key="worry"><span>🕉️</span><strong>When Worries Cloud the Mind</strong><small class="mono">TAP TO OPEN</small></button>
+          <button class="env-tile" data-key="gratitude"><span>🎵</span><strong>To Express Gratitude</strong><small class="mono">TAP TO OPEN</small></button>
+          <button class="env-tile" data-key="strength"><span>📿</span><strong>Need Inner Strength</strong><small class="mono">TAP TO OPEN</small></button>
+          <button class="env-tile" data-key="sleep"><span>🌙</span><strong>Restless Nights</strong><small class="mono">TAP TO OPEN</small></button>
+          <button class="env-tile" data-key="always"><span>❤️</span><strong>Just Want to Feel Loved</strong><small class="mono">TAP TO OPEN</small></button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         08. FLUTE MEDITATION WHEEL
+    ================================================================= -->
+    <section id="fluteWheel" class="sec sec-alt sec-track" data-title="Flute Meditation">
+      <div class="container reveal">
+        <div class="sec-head center">
+          <span class="sec-pill mono">बांसुरी ध्यान</span>
+          <h2>Shri Krishna's <span class="serif-it grad-text">Flute Meditation</span></h2>
+          <p class="muted">Spin the wheel — each stop is a divine quality to meditate on.</p>
+        </div>
+        <div class="wheel-grid">
+          <div class="wheel-box">
+            <div class="wheel-pin" aria-hidden="true">▼</div>
+            <svg id="fluteWheelSvg" viewBox="0 0 360 360" class="wheel-svg"></svg>
+            <button class="wheel-btn" id="spinFluteBtn">SPIN</button>
+          </div>
+          <div class="wheel-card">
+            <span class="mono kicker">THE FLUTE WHISPERS</span>
+            <h3 id="fluteOutTitle" class="serif-it">Spin to receive</h3>
+            <p id="fluteOutDesc" class="muted">Meditate on this divine quality today.</p>
+            <button class="btn-main" id="spinFluteBtn2">🎵 Spin Again</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         09. 2027 SPIRITUAL GOALS
+    ================================================================= -->
+    <section id="spiritualGoals" class="sec sec-track" data-title="Spiritual Goals">
+      <div class="container narrow reveal">
+        <div class="sec-head split">
+          <div>
+            <span class="sec-pill mono">साधना लक्ष्य</span>
+            <h2><span class="serif-it grad-text">2027 Spiritual Goals</span></h2>
+          </div>
+          <div class="mono count-chip"><span id="sgDone">0</span> / 8 DONE</div>
+        </div>
+        <div class="b-grid" id="sgGrid"></div>
+        <div class="right-row">
+          <button class="link-quiet mono" id="resetSG">Reset progress</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         10. BLESSING COUPONS (REDEEMABLE WITH LOVE)
+    ================================================================= -->
+    <section id="blessings" class="sec sec-alt sec-track" data-title="Blessing Coupons">
+      <div class="container reveal">
+        <div class="sec-head center">
+          <span class="sec-pill mono">आशीर्वाद कूपन</span>
+          <h2>Divine <span class="serif-it grad-text">Blessing Coupons</span></h2>
+          <p class="muted">Redeem anytime in 2027 — each is a promise of love & service.</p>
+        </div>
+        <div class="c-grid" id="blessingGrid"></div>
+        <div class="center-actions" style="margin-top:1.4rem;">
+          <button class="link-quiet mono" id="resetAllBlessings">Reset all coupons</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         11. DIVINE QUIZ — GITA WISDOM
+    ================================================================= -->
+    <section id="gitaQuiz" class="sec sec-track" data-title="Gita Quiz">
+      <div class="container narrow reveal">
+        <div class="sec-head center">
+          <span class="sec-pill mono">गीता ज्ञान</span>
+          <h2>The <span class="serif-it grad-text">Bhagavad Gita</span> Wisdom Quiz</h2>
+        </div>
+        <div class="quiz-box" id="gitaQuizBox"></div>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         12. DAILY DIVINE AFFIRMATION
+    ================================================================= -->
+    <section id="affirmation" class="sec sec-alt sec-track" data-title="Daily Affirmation">
+      <div class="container narrow center reveal">
+        <span class="sec-pill mono">दैनिक वचन</span>
+        <h2>The <span class="serif-it grad-text">Divine Affirmation</span></h2>
+        <p class="muted">Tap the lotus for today's blessing from the Gita.</p>
+        <button class="affirmation-lotus" id="affirmationBtn" aria-label="Tap lotus for daily affirmation">
+          <span class="lotus-glow"></span>
+          <span class="lotus-icon">🪷</span>
+        </button>
+        <div class="affirmation-msg">
+          <span class="mono kicker" id="affCount">BLESSING #01</span>
+          <p id="affText" class="serif-it">"कर्मण्येवाधिकारस्ते मा फलेषु कदाचन" — Your right is to action alone, never to its fruits.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         13. SAFFRON-GOLD SCRATCH CARD
+    ================================================================= -->
+    <section id="scratch" class="sec sec-track" data-title="Divine Scratch">
+      <div class="container narrow center reveal">
+        <span class="sec-pill mono">गुप्त आशीर्वाद</span>
+        <h2>Reveal a <span class="serif-it grad-text">Hidden Blessing</span></h2>
+        <div class="scratch-box">
+          <div class="scratch-under">
+            <span class="mono kicker">FOR MAA & BABA · 2027</span>
+            <p class="serif-it">श्री कृष्ण की कृपा से आपका हर दिन मंगलमय हो। स्वास्थ्य, शान्ति, और भक्ति की वर्षा हो। जय श्री कृष्ण! 🪷</p>
+          </div>
+          <canvas id="foilCanvas" width="520" height="230" aria-label="Scratch off saffron-gold foil"></canvas>
+        </div>
+        <button class="btn-glass btn-sm" id="refoilBtn">↺ Restore Foil</button>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         14. DIVINE FORTUNE — GITA VERSE
+    ================================================================= -->
+    <section id="gitaFortune" class="sec sec-alt sec-track" data-title="Gita Fortune">
+      <div class="container narrow center reveal">
+        <span class="sec-pill mono">गीता सन्देश</span>
+        <h2>Your <span class="serif-it grad-text">2027 Gita Verse</span></h2>
+        <p class="muted">Tap the sacred text to reveal your guiding verse for the year.</p>
+        <button class="gita-card" id="gitaCard">
+          <div class="gita-inner">
+            <div class="gita-face gita-front">
+              <span class="gita-sym">🕉️</span>
+              <span class="mono kicker">TAP FOR VERSE</span>
+              <p class="sanscript small">श्रीमद्भगवद्गीता</p>
+            </div>
+            <div class="gita-face gita-back">
+              <span class="mono kicker" id="gitaChapter">अध्याय २, श्लोक ४७</span>
+              <p id="gitaVerse" class="sanscript">कर्मण्येवाधिकारस्ते मा फलेषु कदाचन</p>
+              <p id="gitaMeaning" class="muted">You have a right to perform your duty, but not to the fruits thereof.</p>
+            </div>
+          </div>
+        </button>
+        <button class="btn-glass btn-sm" id="drawGitaBtn">🕉️ Another Verse</button>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         15. GRATITUDE WALL
+    ================================================================= -->
+    <section id="gratitudeWall" class="sec sec-track" data-title="Gratitude Wall">
+      <div class="container reveal">
+        <div class="sec-head center">
+          <span class="sec-pill mono">कृतज्ञता दीवार</span>
+          <h2>Maa & Baba's <span class="serif-it grad-text">Gratitude Wall</span></h2>
+          <p class="muted">Pin your prayers, memories, or words of love.</p>
+        </div>
+        <div class="wall-grid" id="gratitudeGrid"></div>
+        <form id="gratitudeForm" class="wall-form">
+          <input type="text" id="gratitudeInput" maxlength="120" placeholder="Offer a word of love or gratitude..." />
+          <button type="submit" class="btn-main">🪷 Pin Offering</button>
+        </form>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         16. CLOSING AARTI
+    ================================================================= -->
+    <footer id="finale" class="finale sec-track" data-title="Final Aarti">
+      <div class="container narrow center reveal">
+        <span class="sec-pill mono">आरती समर्पण</span>
+        <h2 class="finale-title">जय जगदीश हरे,<br /><span class="serif-it grad-text">Maa & Baba</span></h2>
+        <p class="muted finale-copy">As we step into 2027, we offer this aarti at your feet and at Shri Krishna's lotus feet. May the coming year be filled with His divine music, His protective embrace, and the warmth of your eternal love. ॐ शान्तिः शान्तिः शान्तिः</p>
+        <div class="center-actions">
+          <button class="btn-main" id="finalePetalBtn">🪷 Final Petal Shower</button>
+          <button class="btn-saffron" id="finaleFluteBtn">🎵 Final Flute Blessing</button>
+          <button class="btn-glass" id="replayIntroBtn">🕉️ Replay Entry</button>
+        </div>
+        <div class="foot-mark mono">ॐ श्री कृष्णाय नमः · MADE WITH 🙏 FOR MAA & BABA · 2027</div>
+      </div>
+    </footer>
+  </main>
+
+  <!-- Modal -->
+  <div class="modal-bg" id="modalBg" hidden>
+    <div class="modal-box" role="dialog" aria-modal="true">
+      <button class="close-x modal-x" id="modalX" aria-label="Close">✕</button>
+      <div id="modalContent"></div>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
