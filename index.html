@@ -3,22 +3,56 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Happy New Year 2027, Shreya ✨ | Batchmate Edition</title>
-  <meta name="description" content="A sunlit New Year 2027 digital keepsake crafted for Shreya — featuring 24 interactive chapters, memories, baketi, birthday hype, and a heartfelt message." />
+  <title>Happy New Year 2027, Shreya ✨</title>
+  <meta name="description" content="A sunlit New Year 2027 digital keepsake crafted for Shreya — featuring a grand doorway entry, lily shower, soundtrack, memories, and a heartfelt message." />
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600;700&family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,700;1,9..144,400;1,9..144,600&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css" />
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>✨</text></svg>" />
 </head>
-<body>
+<body class="entry-locked">
+  <!-- ================================================================
+       FABULOUS GRAND DOORWAY ENTRY CURTAIN
+  ================================================================= -->
+  <div class="grand-entry" id="grandEntry" role="dialog" aria-modal="true" aria-label="Welcome to 2027, Shreya">
+    <div class="entry-bg-glow" aria-hidden="true"></div>
+    <div class="entry-petals" id="entryPetals" aria-hidden="true"></div>
+
+    <!-- Double carved walnut doors (inspired by her doorway photo!) -->
+    <div class="door-panel door-left" aria-hidden="true">
+      <div class="door-inlay"></div>
+      <div class="door-handle"></div>
+    </div>
+    <div class="door-panel door-right" aria-hidden="true">
+      <div class="door-inlay"></div>
+      <div class="door-handle"></div>
+    </div>
+
+    <div class="entry-seam-glow" aria-hidden="true"></div>
+
+    <div class="entry-content">
+      <span class="entry-eyebrow mono">DEC 31, 2026 → JAN 1, 2027</span>
+      <div class="entry-crest" aria-hidden="true">✦</div>
+      <h1 class="entry-title">
+        For <span class="serif-italic">Shreya</span>
+      </h1>
+      <p class="entry-sub">Oye hoye batchmate jiiii — ready for your grand 2027 entry?</p>
+      <button class="entry-open-btn" id="enterSiteBtn">
+        <span>Open the Doors</span>
+        <span class="entry-arrow" aria-hidden="true">✦</span>
+      </button>
+      <span class="entry-hint mono">TAP TO ENTER WITH FIREWORKS &amp; LILIES</span>
+    </div>
+  </div>
+
   <!-- Paper grain overlay -->
   <div class="paper-grain" aria-hidden="true"></div>
 
   <!-- Fireworks & Celebration Canvas -->
   <canvas id="fireworksCanvas" aria-hidden="true"></canvas>
 
-  <!-- Floating Marigold / Confetti Layer -->
+  <!-- Floating Lily / Confetti Layer -->
   <div id="confettiLayer" aria-hidden="true"></div>
 
   <!-- Floating Sticky Navigation -->
@@ -27,35 +61,37 @@
       <span class="brand-dot"></span>
       <span>Shreya · 2027</span>
     </a>
-    <div class="nav-progress-wrap" title="Chapters explored">
+    <div class="nav-progress-wrap" title="Reading progress">
       <div class="nav-progress-track">
         <div class="nav-progress-bar" id="progressBar"></div>
       </div>
-      <span class="nav-progress-label mono" id="progressText">01 / 24</span>
     </div>
     <div class="nav-actions">
+      <button class="nav-btn" id="navLilyBtn" title="Lily Shower">
+        <span aria-hidden="true">🤍</span>
+        <span class="hide-sm">Lilies</span>
+      </button>
       <button class="nav-btn btn-firework-mini" id="navFireworkBtn" title="Launch Fireworks">
         <span aria-hidden="true">🎆</span>
         <span class="hide-sm">Spark</span>
       </button>
       <button class="nav-btn btn-toc" id="openTocBtn" aria-expanded="false" aria-controls="tocDrawer">
-        <span class="mono">24</span>
-        <span>Contents</span>
+        <span>Explore</span>
       </button>
     </div>
   </header>
 
-  <!-- Slide-out 24 Contents Drawer -->
+  <!-- Slide-out Navigation Drawer -->
   <div class="toc-backdrop" id="tocBackdrop" hidden></div>
-  <aside class="toc-drawer" id="tocDrawer" aria-label="24 Contents Index" hidden>
+  <aside class="toc-drawer" id="tocDrawer" aria-label="Chapter Index" hidden>
     <div class="toc-header">
       <div>
         <p class="eyebrow mono">EDITION · 2026 → 2027</p>
-        <h3>All 24 Contents</h3>
+        <h3>Jump Around</h3>
       </div>
       <button class="icon-close" id="closeTocBtn" aria-label="Close menu">✕</button>
     </div>
-    <p class="toc-sub">Jump anywhere in Shreya's New Year keepsake — made with zero budget and full effort.</p>
+    <p class="toc-sub">Explore Shreya's New Year keepsake — made with zero budget and full heart.</p>
     <nav class="toc-list" id="tocList"></nav>
   </aside>
 
@@ -63,9 +99,10 @@
     <!-- ================================================================
          01. HERO — GRAND ENTRY
     ================================================================= -->
-    <section id="sec-01" class="hero section-track" data-num="01" data-title="Grand Entry">
+    <section id="sec-01" class="hero section-track" data-title="Grand Entry">
       <div class="hero-ambient hero-ambient-1" aria-hidden="true"></div>
       <div class="hero-ambient hero-ambient-2" aria-hidden="true"></div>
+      <div class="hero-ambient hero-ambient-3" aria-hidden="true"></div>
       <div class="container hero-grid">
         <div class="hero-copy reveal">
           <div class="hero-badge mono">
@@ -74,39 +111,40 @@
           </div>
           <h1 class="hero-title">
             Happy New Year,<br />
-            <span class="serif-italic accent-gold">Shreya</span>
+            <span class="serif-italic accent-gold hero-name-glow">Shreya</span>
             <span class="sparkle-inline" aria-hidden="true">✦</span>
           </h1>
           <p class="hero-subtitle">
-            Oye hoye <strong>BATCHMATE jiiii</strong> — stepping into 2027 with that main-character smile, upcoming birthday hype, and a full website of <strong>24 handcrafted contents</strong> just for you.
+            Oye hoye <strong>BATCHMATE jiiii</strong> — stepping into 2027 with that main-character smile, pure golden-hour energy, and a special little world crafted just for you.
           </p>
           <div class="hero-cta-row">
             <a href="#sec-03" class="btn btn-primary">
               <span>Read the Message</span>
               <span aria-hidden="true">💌</span>
             </a>
-            <button class="btn btn-secondary" id="heroCelebrateBtn">
-              <span>Launch Fireworks</span>
-              <span aria-hidden="true">🎆</span>
+            <button class="btn btn-secondary" id="heroLilyBtn">
+              <span>Lily Shower</span>
+              <span aria-hidden="true">🤍</span>
             </button>
-            <button class="btn btn-ghost" id="heroTocBtn">
-              <span>Browse 24 Contents</span>
-              <span aria-hidden="true">↓</span>
+            <button class="btn btn-ghost" id="heroCelebrateBtn">
+              <span>Fireworks</span>
+              <span aria-hidden="true">🎆</span>
             </button>
           </div>
           <div class="hero-mini-meta mono">
             <span><strong>FOR:</strong> Shreya</span>
             <span class="sep">·</span>
-            <span><strong>CONTENTS:</strong> 24 Chapters</span>
+            <span><strong>YEAR:</strong> 2027 Edition</span>
             <span class="sep">·</span>
-            <span><strong>VIBE:</strong> Golden Hour + Baketi</span>
+            <span><strong>VIBE:</strong> Golden Hour + Lilies + Baketi</span>
           </div>
         </div>
 
         <div class="hero-visual reveal">
+          <div class="arch-halo" aria-hidden="true"></div>
           <div class="arch-frame">
             <img src="assets/batchmate-full.jpg" alt="Shreya smiling in a mustard yellow kurta sitting on stone steps in front of wooden doors" class="arch-img" />
-            <div class="arch-tag mono">01 / 24 · ENTRY SHOT</div>
+            <div class="arch-tag mono">✦ SHREYA · 2027 ✦</div>
           </div>
           <div class="floating-note floating-note-top">
             <span class="handwritten">"so proud moment btw"</span>
@@ -122,14 +160,14 @@
         <div class="marquee-track">
           <span>HAPPY NEW YEAR 2027 SHREYA ✦</span>
           <span>BATCHMATE JIIII ✦</span>
+          <span>WHITE LILIES &amp; GOLDEN HOURS ✦</span>
           <span>GOOD VIBES &amp; BAKETI ✦</span>
-          <span>BIRTHDAY HYPE INCOMING ✦</span>
-          <span>BEST PHOTOS ONLY (IYKYK) ✦</span>
+          <span>MERA YAAR · BARBAAD ✦</span>
           <span>HAPPY NEW YEAR 2027 SHREYA ✦</span>
           <span>BATCHMATE JIIII ✦</span>
+          <span>WHITE LILIES &amp; GOLDEN HOURS ✦</span>
           <span>GOOD VIBES &amp; BAKETI ✦</span>
-          <span>BIRTHDAY HYPE INCOMING ✦</span>
-          <span>BEST PHOTOS ONLY (IYKYK) ✦</span>
+          <span>MERA YAAR · BARBAAD ✦</span>
         </div>
       </div>
     </section>
@@ -137,12 +175,12 @@
     <!-- ================================================================
          02. LIVE MIDNIGHT COUNTDOWN (DEEP WALNUT BAND)
     ================================================================= -->
-    <section id="sec-02" class="section dark-band section-track" data-num="02" data-title="Midnight Countdown">
+    <section id="sec-02" class="section dark-band section-track" data-title="Midnight Countdown">
       <div class="container countdown-wrap reveal">
         <div class="section-head center">
-          <span class="chapter-pill dark mono">02 / 24 · THE CLOCK</span>
+          <span class="chapter-pill dark mono">THE CLOCK</span>
           <h2 id="countdownHeading">Counting Down to <span class="serif-italic gold-light">2027</span></h2>
-          <p id="countdownSub" class="muted-light">Every second closer to a brand new year, new memories, and zero excuses for missing good clicks.</p>
+          <p id="countdownSub" class="muted-light">Every second closer to a brand new year, louder laughs, and brighter memories.</p>
         </div>
 
         <div class="countdown-grid" id="countdownGrid">
@@ -169,7 +207,7 @@
 
         <div class="countdown-actions">
           <button class="btn btn-gold" id="burstFireworksBtn">🎆 Pop New Year Fireworks</button>
-          <button class="btn btn-outline-light" id="petalShowerBtn">🌼 Marigold Shower</button>
+          <button class="btn btn-outline-light" id="lilyShowerBtn">🤍 Lily Shower</button>
         </div>
       </div>
     </section>
@@ -177,10 +215,10 @@
     <!-- ================================================================
          03. THE OFFICIAL MESSAGE (VERBATIM)
     ================================================================= -->
-    <section id="sec-03" class="section cream-alt section-track" data-num="03" data-title="The Message">
+    <section id="sec-03" class="section cream-alt section-track" data-title="The Message">
       <div class="container narrow reveal">
         <div class="section-head center">
-          <span class="chapter-pill mono">03 / 24 · FROM THE HEART (&amp; BAKETI)</span>
+          <span class="chapter-pill mono">FROM THE HEART (&amp; BAKETI)</span>
           <h2>The Official <span class="serif-italic accent-gold">Message</span></h2>
           <p class="muted">Zero edits, zero filters — exactly as written for you, Shreya.</p>
         </div>
@@ -215,9 +253,9 @@
             <div class="letter-signoff">
               <div>
                 <p class="handwritten signoff-line">Always cheering for you,</p>
-                <p class="handwritten signoff-name">Your Favorite Photographer &amp; Batchmate ✨</p>
+                <p class="handwritten signoff-name">Your Favorite Batchmate ✨</p>
               </div>
-              <button class="wax-seal-btn" id="waxSealStamp" title="Stamp with love & peace">
+              <button class="wax-seal-btn" id="waxSealStamp" title="Stamp with lilies & warmth">
                 <span>S · 27</span>
               </button>
             </div>
@@ -227,43 +265,34 @@
     </section>
 
     <!-- ================================================================
-         04. SUNLIT POLAROID SHOWCASE
+         04. TWO-FRAME POLAROID GALLERY
     ================================================================= -->
-    <section id="sec-04" class="section section-track" data-num="04" data-title="Golden Hour Gallery">
+    <section id="sec-04" class="section section-track" data-title="Golden Hour Gallery">
       <div class="container reveal">
         <div class="section-head split">
           <div>
-            <span class="chapter-pill mono">04 / 24 · GALLERY</span>
-            <h2>Three Frames of <span class="serif-italic accent-gold">Sunlight</span></h2>
+            <span class="chapter-pill mono">GALLERY</span>
+            <h2>Two Frames of <span class="serif-italic accent-gold">Shreya</span></h2>
           </div>
-          <p class="muted max-sm">Click any polaroid to zoom in. Mustard yellow kurta + carved wooden doors = effortless aesthetic.</p>
+          <p class="muted max-sm">Click either polaroid to zoom in. Two moods, one unforgettable smile.</p>
         </div>
 
-        <div class="polaroid-grid">
-          <figure class="polaroid tilt-left" data-lightbox="assets/batchmate-full.jpg" data-caption="The iconic doorway entry — 2026 favorite frame ✨">
+        <div class="polaroid-grid polaroid-grid-two">
+          <figure class="polaroid tilt-left" data-lightbox="assets/batchmate-full.jpg" data-caption="The iconic doorway entry — mustard yellow &amp; sunlight ✨">
             <div class="polaroid-tape"></div>
-            <img src="assets/batchmate-full.jpg" alt="Shreya full frame doorway portrait" />
+            <img src="assets/batchmate-full.jpg" alt="Shreya sitting on stone steps in front of wooden doors" />
             <figcaption>
               <span class="handwritten">The Iconic Doorway Entry</span>
               <span class="mono fig-meta">FRAME 01</span>
             </figcaption>
           </figure>
 
-          <figure class="polaroid tilt-center" data-lightbox="assets/batchmate-closeup.jpg" data-caption="That smile deserves its own museum wing honestly 💛">
+          <figure class="polaroid tilt-right" data-lightbox="assets/shreya-peace.jpg" data-caption="That laugh + peace sign under the trees — 100/10 vibe ✌️🤍">
             <div class="polaroid-tape"></div>
-            <img src="assets/batchmate-closeup.jpg" alt="Shreya warm close-up smile portrait" />
+            <img src="assets/shreya-peace.jpg" alt="Shreya smiling joyfully making a peace sign outdoors under green trees" />
             <figcaption>
-              <span class="handwritten">Keep Smiling Like This</span>
+              <span class="handwritten">Pure Joy &amp; Peace Sign</span>
               <span class="mono fig-meta">FRAME 02</span>
-            </figcaption>
-          </figure>
-
-          <figure class="polaroid tilt-right" data-lightbox="assets/batchmate-frame.jpg" data-caption="Yellow kurta + floral dupatta = 10/10 no debate 🌼">
-            <div class="polaroid-tape"></div>
-            <img src="assets/batchmate-frame.jpg" alt="Shreya mid-shot sitting on steps" />
-            <figcaption>
-              <span class="handwritten">Marigold Season Queen</span>
-              <span class="mono fig-meta">FRAME 03</span>
             </figcaption>
           </figure>
         </div>
@@ -273,10 +302,10 @@
     <!-- ================================================================
          05. 2026 WRAPPED — BATCHMATE STATS
     ================================================================= -->
-    <section id="sec-05" class="section walnut-soft section-track" data-num="05" data-title="2026 Wrapped">
+    <section id="sec-05" class="section walnut-soft section-track" data-title="2026 Wrapped">
       <div class="container reveal">
         <div class="section-head center">
-          <span class="chapter-pill dark mono">05 / 24 · DATA THAT ACTUALLY MATTERS</span>
+          <span class="chapter-pill dark mono">DATA THAT ACTUALLY MATTERS</span>
           <h2>Shreya's <span class="serif-italic gold-light">2026 Wrapped</span></h2>
           <p class="muted-light">Scientifically verified metrics from the Department of Baketi &amp; Good Vibes.</p>
         </div>
@@ -296,9 +325,9 @@
           </article>
           <article class="wrapped-card wc-sage">
             <span class="mono wc-num">STAT 03</span>
-            <div class="wc-big">Pending</div>
-            <h3>Best Photos Clicked</h3>
-            <p>Good start in 2026, massive portfolio upgrade scheduled for 2027 (iykyk).</p>
+            <div class="wc-big">10/10</div>
+            <h3>Peace Sign Vibes</h3>
+            <p>Instant mood upgrade every single time that laugh shows up.</p>
           </article>
           <article class="wrapped-card wc-cream">
             <span class="mono wc-num">STAT 04</span>
@@ -308,15 +337,15 @@
           </article>
           <article class="wrapped-card wc-amber">
             <span class="mono wc-num">STAT 05</span>
-            <div class="wc-big">10/10</div>
+            <div class="wc-big">Bright</div>
             <h3>Smile Impact Score</h3>
-            <p>Literally brighter than golden hour sunlight on sandstone.</p>
+            <p>Literally warmer than golden hour sunlight on sandstone.</p>
           </article>
           <article class="wrapped-card wc-walnut">
             <span class="mono wc-num">STAT 06</span>
-            <div class="wc-big">High</div>
-            <h3>Birthday Excitement</h3>
-            <p>Already warming up the hype engine. Itni blush bhi mat kr 👀</p>
+            <div class="wc-big">2027</div>
+            <h3>Ready Level</h3>
+            <p>Stepping into the new year with fresh memories and zero regrets.</p>
           </article>
         </div>
       </div>
@@ -325,10 +354,10 @@
     <!-- ================================================================
          06. WHY 2026 WAS MEMORABLE (BENTO GRID)
     ================================================================= -->
-    <section id="sec-06" class="section section-track" data-num="06" data-title="Why 2026 Mattered">
+    <section id="sec-06" class="section section-track" data-title="Why 2026 Mattered">
       <div class="container reveal">
         <div class="section-head">
-          <span class="chapter-pill mono">06 / 24 · HIGHLIGHTS</span>
+          <span class="chapter-pill mono">HIGHLIGHTS</span>
           <h2>Why <span class="serif-italic accent-gold">2026</span> Was Memorable</h2>
         </div>
         <div class="bento-grid">
@@ -339,9 +368,9 @@
             <span class="mono bento-tag">CORE MEMORY</span>
           </article>
           <article class="bento-card">
-            <span class="bento-icon">📸</span>
-            <h3>Candid Photoshoot Dreams</h3>
-            <p>Waiting patiently for the best angles, natural light, and legendary clicks in 2027.</p>
+            <span class="bento-icon">🤍</span>
+            <h3>Lily Energy</h3>
+            <p>Calm, bright, effortless grace — the kind of warmth that sticks around.</p>
           </article>
           <article class="bento-card">
             <span class="bento-icon">☕</span>
@@ -369,98 +398,13 @@
     </section>
 
     <!-- ================================================================
-         07. INTERACTIVE CAMERA VIEWFINDER ("IYKYK")
+         07. 2027 MANIFESTO — RESOLUTIONS & NON-RESOLUTIONS
     ================================================================= -->
-    <section id="sec-07" class="section cream-alt section-track" data-num="07" data-title="Click Best Photos">
+    <section id="sec-09" class="section cream-alt section-track" data-title="2027 Manifesto">
       <div class="container reveal">
         <div class="section-head split">
           <div>
-            <span class="chapter-pill mono">07 / 24 · PHOTO STUDIO</span>
-            <h2>"Lemme Click Some <span class="serif-italic accent-gold">Best Photos</span>"</h2>
-          </div>
-          <p class="muted max-sm">(iykyk) Switch the lens filter, hit the shutter, and build a polaroid strip of Shreya's shots.</p>
-        </div>
-
-        <div class="camera-layout">
-          <div class="viewfinder-shell">
-            <div class="viewfinder-hud mono">
-              <span>● REC READY</span>
-              <span id="camFilterLabel">FILTER: NATURAL</span>
-              <span id="camCount">00 SHOTS</span>
-            </div>
-            <div class="viewfinder-screen" id="viewfinderScreen">
-              <img src="assets/batchmate-frame.jpg" alt="Shreya in camera viewfinder" id="camImg" />
-              <div class="focus-corner fc-tl"></div>
-              <div class="focus-corner fc-tr"></div>
-              <div class="focus-corner fc-bl"></div>
-              <div class="focus-corner fc-br"></div>
-              <div class="focus-center"></div>
-              <div class="shutter-flash" id="shutterFlash"></div>
-            </div>
-            <div class="camera-controls">
-              <div class="filter-pills" id="filterPills">
-                <button class="filter-pill active" data-filter="none" data-label="NATURAL">Natural</button>
-                <button class="filter-pill" data-filter="sepia(0.28) saturate(1.25) contrast(1.05)" data-label="GOLDEN HOUR">Golden</button>
-                <button class="filter-pill" data-filter="contrast(1.15) saturate(0.85) brightness(1.04)" data-label="FILM 400">Film</button>
-                <button class="filter-pill" data-filter="sepia(0.35) hue-rotate(-14deg) saturate(1.2)" data-label="SOFT BLUSH">Blush</button>
-                <button class="filter-pill" data-filter="grayscale(1) contrast(1.15)" data-label="EDITORIAL B&W">B&amp;W</button>
-              </div>
-              <button class="shutter-btn" id="shutterBtn" aria-label="Click photo">
-                <span class="shutter-inner"></span>
-              </button>
-            </div>
-          </div>
-
-          <div class="captured-strip-panel">
-            <h3 class="handwritten panel-script">Your Clicked Shots 📸</h3>
-            <p class="muted small">Tap the shutter button to develop instant mini polaroids here.</p>
-            <div class="captured-grid" id="capturedGrid">
-              <div class="empty-strip mono">No photos clicked yet — press the shutter!</div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ================================================================
-         08. BIRTHDAY HYPE CORNER ("KISIKA BDY AANE WALA H")
-    ================================================================= -->
-    <section id="sec-08" class="section blush-band section-track" data-num="08" data-title="Birthday Hype Corner">
-      <div class="container narrow center reveal">
-        <span class="chapter-pill rose mono">08 / 24 · ADVANCE ALERT 🎂</span>
-        <h2>Kisika <span class="serif-italic accent-rose">Birthday</span> Aane Wala H!</h2>
-        <p class="muted">
-          Toh mai thora excited bhi hu... and before you deny it, let's officially measure the blush level right now.
-        </p>
-
-        <div class="blush-card">
-          <div class="blush-emoji" id="blushEmoji">😌</div>
-          <h3 id="blushTitle">Totally Calm (Allegedly)</h3>
-          <p class="blush-caption" id="blushCaption">Drag the Blush Meter slider below — be honest Shreya!</p>
-
-          <div class="blush-meter-wrap">
-            <span class="mono small">0%</span>
-            <input type="range" min="0" max="100" value="15" id="blushSlider" aria-label="Blush level slider" />
-            <span class="mono small">100%</span>
-          </div>
-          <div class="blush-pct mono" id="blushPct">BLUSH LEVEL: 15%</div>
-
-          <div class="bday-actions">
-            <button class="btn btn-rose" id="bdayConfettiBtn">🎂 Pre-Birthday Confetti</button>
-            <button class="btn btn-outline-dark" id="saveBdayDateBtn">📅 Remind Me It's Iconic</button>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ================================================================
-         09. 2027 MANIFESTO — RESOLUTIONS & NON-RESOLUTIONS
-    ================================================================= -->
-    <section id="sec-09" class="section section-track" data-num="09" data-title="2027 Manifesto">
-      <div class="container reveal">
-        <div class="section-head split">
-          <div>
-            <span class="chapter-pill mono">09 / 24 · PACT</span>
+            <span class="chapter-pill mono">PACT</span>
             <h2>Official <span class="serif-italic accent-gold">2027 Manifesto</span></h2>
           </div>
           <div class="manifesto-score mono">
@@ -478,9 +422,9 @@
           </div>
           <div class="checklist-card baketi-card">
             <h3 class="cc-title">🤪 Non-Negotiable Baketi Promises</h3>
-            <label class="check-item"><input type="checkbox" class="manifesto-cb" /> <span>Allow official photographer duties (zero dodging camera)</span></label>
+            <label class="check-item"><input type="checkbox" class="manifesto-cb" /> <span>Keep the peace-sign outdoor laughs coming</span></label>
             <label class="check-item"><input type="checkbox" class="manifesto-cb" /> <span>Act shocked when I arrive on time (miracle event)</span></label>
-            <label class="check-item"><input type="checkbox" class="manifesto-cb" /> <span>Don't blush too hard on your upcoming birthday 😏</span></label>
+            <label class="check-item"><input type="checkbox" class="manifesto-cb" /> <span>Blast <em>Mera Yaar</em> &amp; <em>Barbaad</em> on loop</span></label>
             <label class="check-item"><input type="checkbox" class="manifesto-cb" /> <span>Keep the madness going — same us, upgraded year</span></label>
           </div>
         </div>
@@ -488,12 +432,12 @@
     </section>
 
     <!-- ================================================================
-         10. BATCHMATE AWARDS 2026
+         08. BATCHMATE AWARDS 2026
     ================================================================= -->
-    <section id="sec-10" class="section dark-band section-track" data-num="10" data-title="Batchmate Awards">
+    <section id="sec-10" class="section dark-band section-track" data-title="Batchmate Awards">
       <div class="container reveal">
         <div class="section-head center">
-          <span class="chapter-pill dark mono">10 / 24 · HALL OF FAME</span>
+          <span class="chapter-pill dark mono">HALL OF FAME</span>
           <h2>The <span class="serif-italic gold-light">Shreya</span> Awards 2026</h2>
           <p class="muted-light">Unanimous jury vote. Zero recount requested.</p>
         </div>
@@ -503,39 +447,39 @@
           <div class="award-card"><span class="trophy">✨</span><span class="mono award-cat">CATEGORY 02</span><h3>CEO of Good Vibes</h3><p>Automatically improves the room's energy just by walking in.</p></div>
           <div class="award-card"><span class="trophy">😂</span><span class="mono award-cat">CATEGORY 03</span><h3>Baketi Legend</h3><p>Hall-of-fame consistency across random conversations all year.</p></div>
           <div class="award-card"><span class="trophy">😊</span><span class="mono award-cat">CATEGORY 04</span><h3>Golden Hour Smile</h3><p>Winner by a landslide. Even daylight gets jealous.</p></div>
-          <div class="award-card"><span class="trophy">🎂</span><span class="mono award-cat">CATEGORY 05</span><h3>Most Anticipated Birthday</h3><p>People are already excited and the calendar hasn't even flipped yet.</p></div>
+          <div class="award-card"><span class="trophy">✌️</span><span class="mono award-cat">CATEGORY 05</span><h3>Outdoor Joy Champion</h3><p>Turning a simple tree backdrop into an iconic memory effortlessly.</p></div>
           <div class="award-card"><span class="trophy">🤝</span><span class="mono award-cat">CATEGORY 06</span><h3>Favorite Batchmate</h3><p>No competition. Lifetime contract renewed automatically for 2027.</p></div>
         </div>
       </div>
     </section>
 
     <!-- ================================================================
-         11. MADNESS TIMELINE (2026 → 2027)
+         09. MADNESS TIMELINE (2026 → 2027)
     ================================================================= -->
-    <section id="sec-11" class="section section-track" data-num="11" data-title="The Timeline">
+    <section id="sec-11" class="section section-track" data-title="The Timeline">
       <div class="container narrow reveal">
         <div class="section-head center">
-          <span class="chapter-pill mono">11 / 24 · ARC</span>
+          <span class="chapter-pill mono">ARC</span>
           <h2>The <span class="serif-italic accent-gold">Madness</span> Timeline</h2>
         </div>
 
         <div class="timeline">
           <div class="tl-item"><span class="tl-dot"></span><span class="mono tl-date">2026</span><h3>Chapter One: Memorable</h3><p>Laughs, college/batchmate chaos, random talks, and building a comfort zone that felt effortless.</p></div>
           <div class="tl-item"><span class="tl-dot"></span><span class="mono tl-date">DEC 31 · 2026</span><h3>New Year's Eve Entry</h3><p>Oye hoye — closing out 2026 with gratitude, a tiny apology just in case, and a whole website dedicated to you.</p></div>
-          <div class="tl-item tl-highlight"><span class="tl-dot"></span><span class="mono tl-date">COMING SOON 🎂</span><h3>Shreya's Birthday Episode</h3><p>Cake, teasing, full excitement, best birthday clicks, and officially zero escape from blushing.</p></div>
-          <div class="tl-item"><span class="tl-dot"></span><span class="mono tl-date">MID 2027</span><h3>More Memories &amp; Clicks</h3><p>Chai stops, spontaneous adventures, conquering goals, and laughing at things nobody else understands.</p></div>
+          <div class="tl-item tl-highlight"><span class="tl-dot"></span><span class="mono tl-date">JAN 1 · 2027</span><h3>Fresh Chapter Unlocked</h3><p>New year, fresh energy, white lily showers, and our soundtrack on repeat.</p></div>
+          <div class="tl-item"><span class="tl-dot"></span><span class="mono tl-date">MID 2027</span><h3>More Memories &amp; Adventures</h3><p>Chai stops, spontaneous plans, conquering goals, and laughing at things nobody else understands.</p></div>
           <div class="tl-item"><span class="tl-dot"></span><span class="mono tl-date">ALWAYS</span><h3>Standing Support Guarantee</h3><p>Good days, hard days, weird days — life mein mujhe har time sath milega.</p></div>
         </div>
       </div>
     </section>
 
     <!-- ================================================================
-         12. OPEN-WHEN ENVELOPES (6 INTERACTIVE LETTERS)
+         10. OPEN-WHEN ENVELOPES (6 INTERACTIVE LETTERS)
     ================================================================= -->
-    <section id="sec-12" class="section cream-alt section-track" data-num="12" data-title="Open-When Letters">
+    <section id="sec-12" class="section cream-alt section-track" data-title="Open-When Letters">
       <div class="container reveal">
         <div class="section-head center">
-          <span class="chapter-pill mono">12 / 24 · FOR LATER</span>
+          <span class="chapter-pill mono">FOR LATER</span>
           <h2><span class="serif-italic accent-gold">Open When...</span> Envelopes</h2>
           <p class="muted">Tap any sealed envelope to open a personal pocket note whenever you need it in 2027.</p>
         </div>
@@ -545,19 +489,19 @@
           <button class="env-card" data-env="baketi"><span class="env-seal">🤪</span><strong>Open when you miss baketi</strong><span class="mono env-tap">TAP TO OPEN</span></button>
           <button class="env-card" data-env="laugh"><span class="env-seal">😂</span><strong>Open when you need a laugh</strong><span class="mono env-tap">TAP TO OPEN</span></button>
           <button class="env-card" data-env="stress"><span class="env-seal">☕</span><strong>Open when deadlines hit hard</strong><span class="mono env-tap">TAP TO OPEN</span></button>
-          <button class="env-card" data-env="bday"><span class="env-seal">🎂</span><strong>Open on your birthday</strong><span class="mono env-tap">TAP TO OPEN</span></button>
+          <button class="env-card" data-env="peace"><span class="env-seal">🤍</span><strong>Open when you need calm</strong><span class="mono env-tap">TAP TO OPEN</span></button>
           <button class="env-card" data-env="forgot"><span class="env-seal">📝</span><strong>Open when I remember what I forgot</strong><span class="mono env-tap">TAP TO OPEN</span></button>
         </div>
       </div>
     </section>
 
     <!-- ================================================================
-         13. SPIN THE WHEEL — 2027 PLANS GENERATOR
+         11. SPIN THE WHEEL — 2027 PLANS GENERATOR
     ================================================================= -->
-    <section id="sec-13" class="section section-track" data-num="13" data-title="Spin-the-Wheel Plans">
+    <section id="sec-13" class="section section-track" data-title="Spin-the-Wheel Plans">
       <div class="container reveal">
         <div class="section-head center">
-          <span class="chapter-pill mono">13 / 24 · FATE DECIDES</span>
+          <span class="chapter-pill mono">FATE DECIDES</span>
           <h2>2027 <span class="serif-italic accent-gold">Plans Wheel</span></h2>
           <p class="muted">Can't decide our next hangout or memory? Let the golden wheel pick. Screenshots count as legally binding.</p>
         </div>
@@ -579,44 +523,79 @@
     </section>
 
     <!-- ================================================================
-         14. VIBE & SOUNDTRACK DECK (WEB AUDIO SYNTH TURNTABLE)
+         12. SOUNDTRACK JUKEBOX — MERA YAAR & BARBAAD
     ================================================================= -->
-    <section id="sec-14" class="section walnut-soft section-track" data-num="14" data-title="Soundtrack Deck">
+    <section id="sec-14" class="section walnut-soft section-track" data-title="Soundtrack Jukebox">
       <div class="container reveal">
         <div class="section-head center">
-          <span class="chapter-pill dark mono">14 / 24 · AUDIO MOOD</span>
-          <h2>Shreya's <span class="serif-italic gold-light">Midnight Turntable</span></h2>
-          <p class="muted-light">Gentle synthesized ambient chimes built right into your browser — pick a mood and press play.</p>
+          <span class="chapter-pill dark mono">ON REPEAT</span>
+          <h2>Shreya's <span class="serif-italic gold-light">Soundtrack</span></h2>
+          <p class="muted-light">Pick a track and press play — <em>Mera Yaar</em> by Gurnam Bhullar &amp; B Praak, or <em>Barbaad</em> from Saiyaara.</p>
         </div>
 
-        <div class="turntable-card">
-          <div class="vinyl-disc" id="vinylDisc">
-            <div class="vinyl-grooves"></div>
-            <img src="assets/batchmate-closeup.jpg" alt="Shreya vinyl label" class="vinyl-label" />
-          </div>
-          <div class="turntable-controls">
-            <span class="mono mini-gold" id="nowPlayingStatus">PAUSED · SELECT TRACK</span>
-            <h3 id="nowPlayingTitle">Golden Hour Chai</h3>
-            <p class="muted-light small" id="nowPlayingSub">Soft warm Rhodes-like chords for late Dec 31 vibes.</p>
-            <div class="track-pills">
-              <button class="track-pill active" data-track="0">01 · Golden Hour</button>
-              <button class="track-pill" data-track="1">02 · Midnight Spark</button>
-              <button class="track-pill" data-track="2">03 · Soft Smile</button>
+        <div class="jukebox-shell">
+          <div class="jukebox-side">
+            <div class="vinyl-disc" id="vinylDisc">
+              <div class="vinyl-grooves"></div>
+              <img src="assets/shreya-peace.jpg" alt="Shreya vinyl label" class="vinyl-label" />
             </div>
-            <button class="btn btn-gold" id="vinylPlayBtn">▶ Play Ambient Vibe</button>
+
+            <div class="song-list" role="tablist" aria-label="Choose a song">
+              <button class="song-item active" data-song="0" role="tab" aria-selected="true">
+                <span class="song-num mono">01</span>
+                <span class="song-meta">
+                  <strong>Mera Yaar</strong>
+                  <small>Gurnam Bhullar · B Praak (Lekh)</small>
+                </span>
+                <span class="song-play-dot">▶</span>
+              </button>
+              <button class="song-item" data-song="1" role="tab" aria-selected="false">
+                <span class="song-num mono">02</span>
+                <span class="song-meta">
+                  <strong>Barbaad</strong>
+                  <small>Jubin Nautiyal · The Rish (Saiyaara)</small>
+                </span>
+                <span class="song-play-dot">▶</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="jukebox-player-col">
+            <div class="jukebox-now mono">
+              <span id="nowPlayingStatus">SELECTED TRACK · 01</span>
+              <a id="openSongLink" href="https://www.youtube.com/watch?v=QHJstKwI0Ic" target="_blank" rel="noopener noreferrer" class="song-ext-link">Open on YouTube ↗</a>
+            </div>
+            <h3 id="nowPlayingTitle" class="jukebox-title">Mera Yaar</h3>
+            <p class="muted-light small" id="nowPlayingSub">Gurnam Bhullar · Music by B Praak · Lyrics by Jaani (Lekh)</p>
+
+            <div class="yt-frame-wrap">
+              <iframe
+                id="ytPlayer"
+                src="https://www.youtube.com/embed/QHJstKwI0Ic?rel=0"
+                title="Mera Yaar — Gurnam Bhullar & B Praak"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                referrerpolicy="strict-origin-when-cross-origin"
+                allowfullscreen>
+              </iframe>
+            </div>
+
+            <div class="jukebox-actions">
+              <button class="btn btn-gold" id="playCurrentSongBtn">▶ Play Song Now</button>
+              <button class="btn btn-outline-light" id="switchSongBtn">⇄ Switch Track</button>
+            </div>
           </div>
         </div>
       </div>
     </section>
 
     <!-- ================================================================
-         15. 2027 BUCKET LIST (LOCALSTORAGE SAVED)
+         13. 2027 BUCKET LIST (LOCALSTORAGE SAVED)
     ================================================================= -->
-    <section id="sec-15" class="section section-track" data-num="15" data-title="2027 Bucket List">
+    <section id="sec-15" class="section section-track" data-title="2027 Bucket List">
       <div class="container narrow reveal">
         <div class="section-head split">
           <div>
-            <span class="chapter-pill mono">15 / 24 · TO DO</span>
+            <span class="chapter-pill mono">TO DO</span>
             <h2>Our <span class="serif-italic accent-gold">2027 Bucket List</span></h2>
           </div>
           <div class="mono bucket-badge"><span id="bucketDone">0</span> / 10 DONE</div>
@@ -631,12 +610,12 @@
     </section>
 
     <!-- ================================================================
-         16. "SORRY KUCH GLT KIYA TOH" — APOLOGY COUPON BOOK
+         14. "SORRY KUCH GLT KIYA TOH" — APOLOGY COUPON BOOK
     ================================================================= -->
-    <section id="sec-16" class="section cream-alt section-track" data-num="16" data-title="Apology Coupons">
+    <section id="sec-16" class="section cream-alt section-track" data-title="Apology Coupons">
       <div class="container reveal">
         <div class="section-head center">
-          <span class="chapter-pill mono">16 / 24 · PEACE TREATY</span>
+          <span class="chapter-pill mono">PEACE TREATY</span>
           <h2>"Sorry Kuch Glt Kiya Toh" <span class="serif-italic accent-gold">Coupons</span></h2>
           <p class="muted">Official redeemable vouchers for Shreya. Valid throughout 2027 with zero expiry date.</p>
         </div>
@@ -646,12 +625,12 @@
     </section>
 
     <!-- ================================================================
-         17. BATCHMATE TRIVIA QUIZ
+         15. BATCHMATE TRIVIA QUIZ
     ================================================================= -->
-    <section id="sec-17" class="section section-track" data-num="17" data-title="Batchmate Quiz">
+    <section id="sec-17" class="section section-track" data-title="Batchmate Quiz">
       <div class="container narrow reveal">
         <div class="section-head center">
-          <span class="chapter-pill mono">17 / 24 · MINI GAME</span>
+          <span class="chapter-pill mono">MINI GAME</span>
           <h2>How Well Do You Know <span class="serif-italic accent-gold">2026 &amp; Us</span>?</h2>
           <p class="muted">5 rapid questions. High score wins eternal bragging rights.</p>
         </div>
@@ -661,12 +640,12 @@
     </section>
 
     <!-- ================================================================
-         18. VIRTUAL WISH JAR
+         16. VIRTUAL WISH JAR
     ================================================================= -->
-    <section id="sec-18" class="section blush-band section-track" data-num="18" data-title="2027 Wish Jar">
+    <section id="sec-18" class="section blush-band section-track" data-title="2027 Wish Jar">
       <div class="container reveal">
         <div class="section-head center">
-          <span class="chapter-pill rose mono">18 / 24 · MAKE A WISH</span>
+          <span class="chapter-pill rose mono">MAKE A WISH</span>
           <h2>Shreya's <span class="serif-italic accent-rose">Wish Jar</span></h2>
           <p class="muted">Drop your hopes, dreams, or chaotic goals for 2027 into the jar. Every wish becomes a golden star.</p>
         </div>
@@ -697,16 +676,16 @@
     </section>
 
     <!-- ================================================================
-         19. COMPLIMENT DISPENSER ("PEHLE KUCH ACCHA SA")
+         17. COMPLIMENT DISPENSER ("PEHLE KUCH ACCHA SA")
     ================================================================= -->
-    <section id="sec-19" class="section section-track" data-num="19" data-title="Compliment Dispenser">
+    <section id="sec-19" class="section section-track" data-title="Compliment Dispenser">
       <div class="container narrow center reveal">
-        <span class="chapter-pill mono">19 / 24 · GOOD STUFF</span>
+        <span class="chapter-pill mono">GOOD STUFF</span>
         <h2><span class="serif-italic accent-gold">Compliment</span> Dispenser</h2>
         <p class="muted">Whenever you forget how awesome you are, press the brass button.</p>
 
         <div class="dispenser-box">
-          <span class="mono mini-label" id="compIndex">NOTE #01 / 20</span>
+          <span class="mono mini-label" id="compIndex">NOTE #01</span>
           <p class="dispenser-quote serif-italic" id="compText">"Shreya, your smile literally turns stone steps into a movie poster."</p>
           <button class="btn btn-primary" id="nextCompBtn">✨ Dispense Another</button>
         </div>
@@ -714,12 +693,12 @@
     </section>
 
     <!-- ================================================================
-         20. 3D FLIP CARDS — REALITY CHECK
+         18. 3D FLIP CARDS — REALITY CHECK
     ================================================================= -->
-    <section id="sec-20" class="section cream-alt section-track" data-num="20" data-title="Flip Card Reality Check">
+    <section id="sec-20" class="section cream-alt section-track" data-title="Flip Card Reality Check">
       <div class="container reveal">
         <div class="section-head center">
-          <span class="chapter-pill mono">20 / 24 · TAP TO FLIP</span>
+          <span class="chapter-pill mono">TAP TO FLIP</span>
           <h2>What You Say vs. <span class="serif-italic accent-gold">The Actual Truth</span></h2>
           <p class="muted">Click or tap each card to reveal the real 2027 truth.</p>
         </div>
@@ -729,11 +708,11 @@
     </section>
 
     <!-- ================================================================
-         21. GOLD FOIL SCRATCH CARD
+         19. GOLD FOIL SCRATCH CARD
     ================================================================= -->
-    <section id="sec-21" class="section dark-band section-track" data-num="21" data-title="Gold Scratch Card">
+    <section id="sec-21" class="section dark-band section-track" data-title="Gold Scratch Card">
       <div class="container narrow center reveal">
-        <span class="chapter-pill dark mono">21 / 24 · SECRET BLESSING</span>
+        <span class="chapter-pill dark mono">SECRET BLESSING</span>
         <h2>Scratch for a <span class="serif-italic gold-light">Hidden Note</span></h2>
         <p class="muted-light">Drag your mouse or finger across the golden foil to reveal what's waiting underneath.</p>
 
@@ -750,11 +729,11 @@
     </section>
 
     <!-- ================================================================
-         22. 2027 FORTUNE COOKIE
+         20. 2027 FORTUNE COOKIE
     ================================================================= -->
-    <section id="sec-22" class="section section-track" data-num="22" data-title="2027 Fortune Cookie">
+    <section id="sec-22" class="section section-track" data-title="2027 Fortune Cookie">
       <div class="container narrow center reveal">
-        <span class="chapter-pill mono">22 / 24 · LUCK &amp; LAUGHS</span>
+        <span class="chapter-pill mono">LUCK &amp; LAUGHS</span>
         <h2>Crack Your <span class="serif-italic accent-gold">2027 Fortune</span></h2>
         <p class="muted">Click the cookie for a fresh piece of cosmic New Year wisdom.</p>
 
@@ -772,13 +751,13 @@
     </section>
 
     <!-- ================================================================
-         23. "YAAD AANE SE BATA DUNGA" — STICKY NOTE WALL
+         21. "YAAD AANE SE BATA DUNGA" — STICKY NOTE WALL
     ================================================================= -->
-    <section id="sec-23" class="section cork-section section-track" data-num="23" data-title="Secret Notes Wall">
+    <section id="sec-23" class="section cork-section section-track" data-title="Secret Notes Wall">
       <div class="container reveal">
         <div class="section-head split">
           <div>
-            <span class="chapter-pill dark mono">23 / 24 · PENDING RECALL</span>
+            <span class="chapter-pill dark mono">PENDING RECALL</span>
             <h2 class="text-light">"Aur Kuch Bhi Bolna Tha..." <span class="serif-italic gold-light">Wall</span></h2>
           </div>
           <p class="muted-light max-sm">Yaad aane se bata dunga — meanwhile, you can pin your own reply or note right on this board!</p>
@@ -794,26 +773,28 @@
     </section>
 
     <!-- ================================================================
-         24. CLOSING TOAST & LIFETIME GUARANTEE
+         22. CLOSING TOAST & LIFETIME GUARANTEE
     ================================================================= -->
-    <footer id="sec-24" class="section closing-footer section-track" data-num="24" data-title="Closing Toast">
+    <footer id="sec-24" class="section closing-footer section-track" data-title="Closing Toast">
       <div class="container narrow center reveal">
-        <span class="chapter-pill dark mono">24 / 24 · FINALE</span>
+        <span class="chapter-pill dark mono">FINALE</span>
         <h2 class="closing-title">
           To <span class="serif-italic gold-light">2027</span>, New Memories,<br />
           &amp; Always Being There.
         </h2>
         <p class="closing-copy">
-          Enjoyyy krrr Shreya — step into 2027 smiling, glowing, and unapologetically yourself. Remember: good times ho ya tough times, <strong>life mein mujhe har time sath milega</strong>. Here's to you, your upcoming birthday, and our endless madness. 🥂
+          Enjoyyy krrr Shreya — step into 2027 smiling, glowing, and unapologetically yourself. Remember: good times ho ya tough times, <strong>life mein mujhe har time sath milega</strong>. Here's to you and our endless madness. 🥂
         </p>
 
         <div class="closing-actions">
           <button class="btn btn-gold" id="finalFireworksBtn">🎆 Big Finale Fireworks</button>
+          <button class="btn btn-outline-light" id="finalLilyBtn">🤍 Lily Shower</button>
+          <button class="btn btn-outline-light" id="replayEntryBtn">🚪 Replay Doorway Entry</button>
           <a href="#sec-01" class="btn btn-outline-light">↑ Back to Top</a>
         </div>
 
         <div class="final-badge mono">
-          EXPLORED: <span id="finalExploredCount">1</span> / 24 CONTENTS · MADE WITH 💛 FOR SHREYA · 2026 → 2027
+          MADE WITH 💛 &amp; WHITE LILIES FOR SHREYA · 2026 → 2027
         </div>
       </div>
     </footer>

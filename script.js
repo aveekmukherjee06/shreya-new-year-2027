@@ -1,6 +1,6 @@
 /* =====================================================================
    SHREYA · NEW YEAR 2027 — INTERACTIVE ENGINE
-   All 24 contents wired with playful Hinglish charm & zero dependencies.
+   Grand Doorway Entry · Lily Shower · Mera Yaar & Barbaad Jukebox
 ===================================================================== */
 
 (() => {
@@ -32,11 +32,55 @@
     el.textContent = msg;
     el.classList.add('show');
     clearTimeout(toastTimer);
-    toastTimer = setTimeout(() => el.classList.remove('show'), 2800);
+    toastTimer = setTimeout(() => el.classList.remove('show'), 2900);
   }
 
-  // Confetti / marigold shower
-  function launchConfetti(count = 42, palette = ['#F2BE42', '#D6941E', '#C86353', '#FFF5DA', '#637957', '#F4A28E']) {
+  // Crisp inline SVG white lily blossom & petal generators
+  const lilySvgBloom = () => `
+    <svg viewBox="0 0 64 64" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">
+      <g transform="translate(32 32)">
+        <ellipse cx="0" cy="-16" rx="7.5" ry="15" fill="#FFFDF8" stroke="#E8DEC8" stroke-width="1"/>
+        <ellipse cx="0" cy="-16" rx="7.5" ry="15" fill="#FFFDF8" stroke="#E8DEC8" stroke-width="1" transform="rotate(60)"/>
+        <ellipse cx="0" cy="-16" rx="7.5" ry="15" fill="#FFFDF8" stroke="#E8DEC8" stroke-width="1" transform="rotate(120)"/>
+        <ellipse cx="0" cy="-16" rx="7.5" ry="15" fill="#FFF7EE" stroke="#E8D8CA" stroke-width="1" transform="rotate(180)"/>
+        <ellipse cx="0" cy="-16" rx="7.5" ry="15" fill="#FFF7EE" stroke="#E8D8CA" stroke-width="1" transform="rotate(240)"/>
+        <ellipse cx="0" cy="-16" rx="7.5" ry="15" fill="#FFFDF8" stroke="#E8DEC8" stroke-width="1" transform="rotate(300)"/>
+        <circle cx="0" cy="0" r="6" fill="#F6CF64"/>
+        <circle cx="-2" cy="-2" r="1.4" fill="#C97B18"/>
+        <circle cx="2.5" cy="-1" r="1.3" fill="#C97B18"/>
+        <circle cx="0" cy="2.6" r="1.3" fill="#C97B18"/>
+      </g>
+    </svg>`;
+
+  const lilySvgPetal = () => `
+    <svg viewBox="0 0 36 48" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">
+      <path d="M18 2 C29 14, 32 31, 18 46 C4 31, 7 14, 18 2 Z" fill="#FFFDF7" stroke="#EBDFCE" stroke-width="1"/>
+      <path d="M18 10 Q18 26 18 41" stroke="#F4D37B" stroke-width="1" stroke-linecap="round" opacity="0.65"/>
+    </svg>`;
+
+  // LUSH WHITE LILY SHOWER
+  function launchLilyShower(count = 46) {
+    const layer = $('#confettiLayer');
+    if (!layer) return;
+    for (let i = 0; i < count; i++) {
+      const piece = document.createElement('span');
+      piece.className = 'lily-drop';
+      const isBloom = Math.random() < 0.56;
+      const size = isBloom ? (26 + Math.random() * 20) : (16 + Math.random() * 14);
+      piece.style.width = `${size}px`;
+      piece.style.height = `${isBloom ? size : size * 1.3}px`;
+      piece.style.left = `${Math.random() * 100}vw`;
+      piece.style.setProperty('--sway', `${(Math.random() > 0.5 ? 1 : -1) * (24 + Math.random() * 42)}px`);
+      piece.style.animationDuration = `${3.6 + Math.random() * 3.1}s`;
+      piece.style.animationDelay = `${Math.random() * 0.9}s`;
+      piece.innerHTML = isBloom ? lilySvgBloom() : lilySvgPetal();
+      layer.appendChild(piece);
+      setTimeout(() => piece.remove(), 8000);
+    }
+  }
+
+  // Gentle celebration confetti
+  function launchConfetti(count = 36, palette = ['#F2BE42', '#D6941E', '#C86353', '#FFFDF8', '#637957', '#F4A28E']) {
     const layer = $('#confettiLayer');
     if (!layer) return;
     for (let i = 0; i < count; i++) {
@@ -44,22 +88,70 @@
       piece.className = 'confetti-piece';
       const isEmoji = Math.random() < 0.25;
       if (isEmoji) {
-        piece.textContent = ['✨', '🌼', '💛', '🎉', '⭐'][Math.floor(Math.random() * 5)];
-        piece.style.fontSize = `${14 + Math.random() * 14}px`;
+        piece.textContent = ['✨', '🤍', '💛', '🎉', '⭐'][Math.floor(Math.random() * 5)];
+        piece.style.fontSize = `${14 + Math.random() * 13}px`;
       } else {
-        const w = 6 + Math.random() * 8;
+        const w = 6 + Math.random() * 7;
         piece.style.width = `${w}px`;
         piece.style.height = `${w * 0.6}px`;
         piece.style.borderRadius = Math.random() > 0.5 ? '50%' : '2px';
         piece.style.background = palette[Math.floor(Math.random() * palette.length)];
       }
       piece.style.left = `${Math.random() * 100}vw`;
-      piece.style.animationDuration = `${2.2 + Math.random() * 2.4}s`;
-      piece.style.animationDelay = `${Math.random() * 0.45}s`;
+      piece.style.animationDuration = `${2.4 + Math.random() * 2.2}s`;
+      piece.style.animationDelay = `${Math.random() * 0.4}s`;
       layer.appendChild(piece);
       setTimeout(() => piece.remove(), 5200);
     }
   }
+
+  // ===================================================================
+  // FABULOUS GRAND DOORWAY ENTRY
+  // ===================================================================
+  const grandEntry = $('#grandEntry');
+  const entryPetals = $('#entryPetals');
+
+  function seedEntryPetals() {
+    if (!entryPetals) return;
+    entryPetals.innerHTML = '';
+    for (let i = 0; i < 16; i++) {
+      const el = document.createElement('span');
+      el.className = 'entry-petal';
+      const isBloom = i % 3 === 0;
+      const sz = isBloom ? 24 : 15;
+      el.style.width = `${sz}px`;
+      el.style.height = `${isBloom ? sz : sz * 1.3}px`;
+      el.style.left = `${(i * 6.5 + Math.random() * 4) % 98}%`;
+      el.style.animationDuration = `${6 + Math.random() * 6}s`;
+      el.style.animationDelay = `${-Math.random() * 8}s`;
+      el.innerHTML = isBloom ? lilySvgBloom() : lilySvgPetal();
+      entryPetals.appendChild(el);
+    }
+  }
+  seedEntryPetals();
+
+  function openGrandEntry() {
+    if (!grandEntry) return;
+    grandEntry.classList.add('opening');
+    document.body.classList.remove('entry-locked');
+    setTimeout(() => {
+      triggerFireworks(6);
+      launchLilyShower(52);
+      showToast('Happy New Year 2027, Shreya! 🤍✨');
+    }, 320);
+  }
+
+  function replayGrandEntry() {
+    if (!grandEntry) return;
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+    setTimeout(() => {
+      grandEntry.classList.remove('opening');
+      document.body.classList.add('entry-locked');
+    }, 320);
+  }
+
+  $('#enterSiteBtn')?.addEventListener('click', openGrandEntry);
+  $('#replayEntryBtn')?.addEventListener('click', replayGrandEntry);
 
   // ===================================================================
   // FIREWORKS CANVAS
@@ -78,19 +170,19 @@
   window.addEventListener('resize', resizeFw);
 
   function spawnFirework(x, y) {
-    const colors = ['#F2BE42', '#FFD970', '#F5A694', '#FFF5DA', '#E98D68', '#B8D4A4'];
-    const count = 52;
+    const colors = ['#F2BE42', '#FFD970', '#FFFDF8', '#F5A694', '#E98D68', '#CFE1BE'];
+    const count = 56;
     for (let i = 0; i < count; i++) {
       const angle = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.2;
-      const speed = 2.2 + Math.random() * 4.8;
+      const speed = 2.2 + Math.random() * 5.0;
       fwParticles.push({
         x, y,
         vx: Math.cos(angle) * speed,
         vy: Math.sin(angle) * speed,
         alpha: 1,
-        radius: 1.8 + Math.random() * 2.4,
+        radius: 1.8 + Math.random() * 2.5,
         color: colors[Math.floor(Math.random() * colors.length)],
-        decay: 0.012 + Math.random() * 0.012
+        decay: 0.011 + Math.random() * 0.012
       });
     }
   }
@@ -123,48 +215,58 @@
   function triggerFireworks(bursts = 4) {
     for (let i = 0; i < bursts; i++) {
       setTimeout(() => {
-        const x = window.innerWidth * (0.16 + Math.random() * 0.68);
-        const y = window.innerHeight * (0.14 + Math.random() * 0.42);
+        const x = window.innerWidth * (0.14 + Math.random() * 0.72);
+        const y = window.innerHeight * (0.12 + Math.random() * 0.42);
         spawnFirework(x, y);
         if (!fwRaf) animateFw();
-      }, i * 260);
+      }, i * 240);
     }
   }
 
   $('#navFireworkBtn')?.addEventListener('click', () => triggerFireworks(3));
+  $('#navLilyBtn')?.addEventListener('click', () => {
+    launchLilyShower(42);
+    showToast('White lily shower for Shreya! 🤍');
+  });
+  $('#heroLilyBtn')?.addEventListener('click', () => {
+    launchLilyShower(54);
+    showToast('A whole shower of white lilies for you! 🤍');
+  });
   $('#heroCelebrateBtn')?.addEventListener('click', () => {
     triggerFireworks(5);
-    launchConfetti(38);
     showToast('Happy New Year 2027, Shreya! 🎆');
   });
   $('#burstFireworksBtn')?.addEventListener('click', () => triggerFireworks(6));
-  $('#petalShowerBtn')?.addEventListener('click', () => {
-    launchConfetti(55, ['#F2BE42', '#D6941E', '#FFE28A', '#FFF4CE', '#E59A3A']);
-    showToast('Golden marigold shower for Shreya! 🌼');
+  $('#lilyShowerBtn')?.addEventListener('click', () => {
+    launchLilyShower(58);
+    showToast('Lily shower deployed! 🤍');
+  });
+  $('#finalLilyBtn')?.addEventListener('click', () => {
+    launchLilyShower(58);
+    showToast('White lilies drifting into 2027! 🤍');
   });
   $('#finalFireworksBtn')?.addEventListener('click', () => {
     triggerFireworks(8);
-    launchConfetti(60);
+    launchLilyShower(40);
     showToast('Cheers to 2027 & endless madness! 🥂');
   });
 
   // ===================================================================
-  // TABLE OF CONTENTS DRAWER & SCROLL PROGRESS (24 CONTENTS)
+  // DRAWER & SMOOTH PROGRESS BAR (NO "24" COUNTERS)
   // ===================================================================
   const sections = $$('.section-track');
   const tocList = $('#tocList');
   const tocDrawer = $('#tocDrawer');
   const tocBackdrop = $('#tocBackdrop');
-  const visitedSet = new Set(['01']);
+  const visitedSet = new Set();
 
   sections.forEach((sec) => {
-    const num = sec.dataset.num;
     const title = sec.dataset.title;
     const link = document.createElement('a');
     link.href = `#${sec.id}`;
     link.className = 'toc-item';
-    link.dataset.secNum = num;
-    link.innerHTML = `<span class="toc-item-left"><span class="toc-num">${num}</span><span>${title}</span></span><span class="toc-check">✓</span>`;
+    link.dataset.secId = sec.id;
+    link.innerHTML = `<span class="toc-item-left"><span class="toc-num">✦</span><span>${title}</span></span><span class="toc-check">✓</span>`;
     link.addEventListener('click', () => closeToc());
     tocList?.appendChild(link);
   });
@@ -180,23 +282,20 @@
     $('#openTocBtn').setAttribute('aria-expanded', 'false');
   }
   $('#openTocBtn')?.addEventListener('click', openToc);
-  $('#heroTocBtn')?.addEventListener('click', openToc);
   $('#closeTocBtn')?.addEventListener('click', closeToc);
   tocBackdrop?.addEventListener('click', closeToc);
 
-  function updateProgress(activeNum) {
-    if (activeNum) visitedSet.add(activeNum);
-    const explored = visitedSet.size;
-    const pct = Math.min(100, Math.round((explored / sections.length) * 100));
-    $('#progressBar').style.width = `${pct}%`;
-    $('#progressText').textContent = `${String(activeNum || '01').padStart(2, '0')} / ${sections.length}`;
-    $('#finalExploredCount').textContent = explored;
+  function updateProgress(secId) {
+    if (secId) visitedSet.add(secId);
+    const pct = Math.min(100, Math.round((visitedSet.size / Math.max(1, sections.length)) * 100));
+    const bar = $('#progressBar');
+    if (bar) bar.style.width = `${pct}%`;
     $$('.toc-item').forEach((item) => {
-      item.classList.toggle('visited', visitedSet.has(item.dataset.secNum));
+      item.classList.toggle('visited', visitedSet.has(item.dataset.secId));
     });
   }
 
-  // Reveal & section tracking observer
+  // Reveal observer
   const revealObs = new IntersectionObserver((entries) => {
     entries.forEach((e) => {
       if (e.isIntersecting) e.target.classList.add('visible');
@@ -207,13 +306,13 @@
 
   const secObs = new IntersectionObserver((entries) => {
     entries.forEach((e) => {
-      if (e.isIntersecting) updateProgress(e.target.dataset.num);
+      if (e.isIntersecting) updateProgress(e.target.id);
     });
-  }, { threshold: 0.25 });
+  }, { threshold: 0.22 });
   sections.forEach((s) => secObs.observe(s));
 
   // ===================================================================
-  // 02. LIVE MIDNIGHT COUNTDOWN (2027-01-01 00:00:00 IST)
+  // LIVE MIDNIGHT COUNTDOWN (2027-01-01 00:00:00 IST)
   // ===================================================================
   const targetMidnight = new Date('2027-01-01T00:00:00+05:30').getTime();
   let celebratedMidnight = false;
@@ -225,7 +324,10 @@
     if (diff <= 0) {
       if (!celebratedMidnight) {
         celebratedMidnight = true;
-        triggerFireworks(6);
+        if (!document.body.classList.contains('entry-locked')) {
+          triggerFireworks(6);
+          launchLilyShower(40);
+        }
       }
       $('#countdownHeading').innerHTML = `Welcome to <span class="serif-italic gold-light">2027</span>, Shreya! 🎉`;
       $('#countdownSub').textContent = `Time officially vibing inside the brand new year:`;
@@ -245,7 +347,7 @@
   setInterval(updateCountdown, 1000);
 
   // ===================================================================
-  // 03. MESSAGE ENVELOPE SEAL & HIGHLIGHTER
+  // MESSAGE ENVELOPE SEAL & HIGHLIGHTER
   // ===================================================================
   const letterPaper = $('#letterPaper');
   $('#toggleSealBtn')?.addEventListener('click', (e) => {
@@ -267,12 +369,12 @@
   });
   $('#waxSealStamp')?.addEventListener('click', (e) => {
     e.stopPropagation();
-    launchConfetti(28);
-    showToast('Sealed for Shreya · 2027 Approved! 💛');
+    launchLilyShower(26);
+    showToast('Sealed for Shreya · 2027 Approved! 🤍');
   });
 
   // ===================================================================
-  // 04. MODAL & POLAROID LIGHTBOX
+  // MODAL & TWO-FRAME POLAROID LIGHTBOX
   // ===================================================================
   const modalBackdrop = $('#modalBackdrop');
   const modalBody = $('#modalBody');
@@ -302,92 +404,21 @@
   });
 
   // ===================================================================
-  // 07. INTERACTIVE CAMERA VIEWFINDER
-  // ===================================================================
-  const camImg = $('#camImg');
-  const shutterFlash = $('#shutterFlash');
-  const capturedGrid = $('#capturedGrid');
-  let shotCount = 0;
-  let currentFilter = 'none';
-  const shotCaptions = [
-    'Album cover material ✨',
-    'Effortless golden click!',
-    'iykyk best shot 💛',
-    '10/10 smile caught!',
-    'Frame this immediately',
-    'Magazine ready Shreya!'
-  ];
-
-  $$('.filter-pill').forEach((btn) => {
-    btn.addEventListener('click', () => {
-      $$('.filter-pill').forEach((b) => b.classList.remove('active'));
-      btn.classList.add('active');
-      currentFilter = btn.dataset.filter;
-      camImg.style.filter = currentFilter;
-      $('#camFilterLabel').textContent = `FILTER: ${btn.dataset.label}`;
-    });
-  });
-
-  $('#shutterBtn')?.addEventListener('click', () => {
-    shutterFlash.classList.remove('flash');
-    void shutterFlash.offsetWidth;
-    shutterFlash.classList.add('flash');
-    shotCount += 1;
-    $('#camCount').textContent = `${String(shotCount).padStart(2, '0')} SHOTS`;
-    if (shotCount === 1) capturedGrid.innerHTML = '';
-
-    const cap = shotCaptions[(shotCount - 1) % shotCaptions.length];
-    const card = document.createElement('div');
-    card.className = 'mini-shot';
-    card.innerHTML = `<img src="assets/batchmate-closeup.jpg" style="filter:${currentFilter}" alt="Clicked shot" /><span>${cap}</span>`;
-    capturedGrid.prepend(card);
-    if (capturedGrid.children.length > 6) capturedGrid.lastElementChild.remove();
-    showToast(`📸 Click #${shotCount} saved — ${cap}`);
-  });
-
-  // ===================================================================
-  // 08. BLUSH METER
-  // ===================================================================
-  const blushStates = [
-    { max: 20, emoji: '😌', title: 'Totally Calm (Allegedly)', cap: 'Nice try Shreya, nobody believes 15%.' },
-    { max: 45, emoji: '🙂', title: 'Tiny Smirk Detected', cap: 'Okay okay, birthday excitement kicking in gently.' },
-    { max: 70, emoji: '😊', title: 'Caught Smiling at the Screen', cap: 'Itni blush bhi mat kr… okay fine, little bit allowed!' },
-    { max: 90, emoji: '🙈', title: 'Full Tomato Mode Approaching', cap: 'Emergency warning: Shreya blushing at dangerously cute levels!' },
-    { max: 100, emoji: '🍅', title: 'MAXIMUM BLUSH ACHIEVED', cap: 'Official 2027 birthday aura unlocked. Iconic behavior! 🎂' }
-  ];
-  $('#blushSlider')?.addEventListener('input', (e) => {
-    const val = Number(e.target.value);
-    const st = blushStates.find((s) => val <= s.max) || blushStates[4];
-    $('#blushEmoji').textContent = st.emoji;
-    $('#blushTitle').textContent = st.title;
-    $('#blushCaption').textContent = st.cap;
-    $('#blushPct').textContent = `BLUSH LEVEL: ${val}%`;
-    $('#blushEmoji').style.transform = `scale(${1 + val / 350})`;
-  });
-  $('#bdayConfettiBtn')?.addEventListener('click', () => {
-    launchConfetti(50, ['#C86353', '#F2BE42', '#FAD1C7', '#FFF5DA']);
-    showToast('Pre-birthday confetti deployed! 🎂');
-  });
-  $('#saveBdayDateBtn')?.addEventListener('click', () => {
-    showToast('Reminder locked: Upcoming birthday = FULL celebration mode! 🎉');
-  });
-
-  // ===================================================================
-  // 09. MANIFESTO CHECKBOXES
+  // MANIFESTO CHECKBOXES
   // ===================================================================
   const manifestoCbs = $$('.manifesto-cb');
   function updateManifesto() {
     const checked = manifestoCbs.filter((cb) => cb.checked).length;
     $('#manifestoCount').textContent = checked;
     if (checked === manifestoCbs.length) {
-      launchConfetti(35);
+      launchLilyShower(32);
       showToast('Full 2027 Manifesto signed! Deal sealed 🤝');
     }
   }
   manifestoCbs.forEach((cb) => cb.addEventListener('change', updateManifesto));
 
   // ===================================================================
-  // 12. OPEN-WHEN ENVELOPES
+  // OPEN-WHEN ENVELOPES
   // ===================================================================
   const envNotes = {
     overthink: {
@@ -400,15 +431,15 @@
     },
     laugh: {
       title: 'When You Need a Laugh 😂',
-      body: 'Just remember how serious we try to be for 10 seconds before completely failing. Also, pretend I just tripped dramatically trying to click your "best candid" angle.'
+      body: 'Just remember how serious we try to be for 10 seconds before completely failing. Also, throw on Mera Yaar loudly and instant vibes restored.'
     },
     stress: {
       title: 'When Deadlines Hit Hard ☕',
       body: 'One task at a time, batchmate ji. You don’t have to solve the entire semester tonight. Put on a good playlist, sip chai/coffee, and ping me if you want to vent or procrastinate for 5 minutes.'
     },
-    bday: {
-      title: 'On Your Upcoming Birthday 🎂',
-      body: 'HAPPY BIRTHDAY IN ADVANCE, SHREYA! Hope your day is packed with cake, genuinely warm people, zero stress, unlimited laughter, and at least 15 unforgettable photos. Go ahead, blush a little today — it’s allowed!'
+    peace: {
+      title: 'When You Need Calm 🤍',
+      body: 'Hit the Lily Shower button, put on Barbaad from Saiyaara, close your eyes for a minute, and remind yourself you deserve soft, peaceful days always.'
     },
     forgot: {
       title: 'When I Remember What I Forgot 📝',
@@ -429,16 +460,16 @@
   });
 
   // ===================================================================
-  // 13. SVG SPIN-THE-WHEEL
+  // SVG SPIN-THE-WHEEL
   // ===================================================================
   const wheelSlices = [
-    { label: 'Photoshoot Walk', color: '#F2BE42', text: '#261911', desc: 'Golden hour light + zero excuses — official best photos session (iykyk)!' },
     { label: 'Chai & Baketi', color: '#C86353', text: '#FFF8EB', desc: 'Two cups of chai and two hours of unfiltered batchmate nonsense.' },
     { label: 'Treat on Me', color: '#637957', text: '#FFF8EB', desc: 'Screenshot this right now — snack/food treat officially owed!' },
-    { label: 'Birthday Surprise', color: '#2B1C13', text: '#F2BE42', desc: 'Level-up celebration plan for your upcoming birthday!' },
+    { label: 'Music Drive', color: '#2B1C13', text: '#F2BE42', desc: 'Windows down, Mera Yaar & Barbaad on full volume!' },
     { label: 'Street Food Hunt', color: '#F6D88C', text: '#261911', desc: 'Zero diet rules, maximum taste test across favorite spots.' },
     { label: 'Sunset Stroll', color: '#DF9B8B', text: '#261911', desc: 'Good music, fresh air, and unhurried talks about everything & nothing.' },
     { label: 'Movie / Show Night', color: '#8DA37D', text: '#261911', desc: 'Pick the comfort movie — loud commentary mandatory.' },
+    { label: 'Park Hangout', color: '#F2BE42', text: '#261911', desc: 'Outdoors under the trees with good laughs and peace signs!' },
     { label: 'Random Chaos', color: '#E2A73B', text: '#261911', desc: 'No itinerary, just good vibes and whatever hilarious detour happens.' }
   ];
 
@@ -473,7 +504,6 @@
     const extraSpins = 5 + Math.floor(Math.random() * 3);
     const chosen = Math.floor(Math.random() * wheelSlices.length);
     const sliceDeg = 360 / wheelSlices.length;
-    // Align chosen slice midpoint under top pointer (0 deg)
     const targetMod = 360 - (chosen * sliceDeg + sliceDeg / 2);
     const currentMod = wheelAngle % 360;
     wheelAngle += extraSpins * 360 + ((targetMod - currentMod + 360) % 360);
@@ -492,77 +522,69 @@
   $('#spinBtnAlt')?.addEventListener('click', spinWheel);
 
   // ===================================================================
-  // 14. TURNTABLE (WEB AUDIO SYNTH AMBIENT CHORDS)
+  // SOUNDTRACK JUKEBOX — MERA YAAR & BARBAAD (OFFICIAL YOUTUBE EMBEDS)
   // ===================================================================
-  const tracks = [
-    { name: 'Golden Hour Chai', sub: 'Soft warm major-7th chords for late Dec 31 vibes.', chords: [[261.6, 329.6, 392.0, 493.9], [220.0, 261.6, 329.6, 392.0], [174.6, 220.0, 261.6, 329.6], [196.0, 246.9, 293.7, 392.0]] },
-    { name: 'Midnight Spark', sub: 'Dreamy shimmering arpeggios for New Year countdown.', chords: [[293.7, 370.0, 440.0, 554.4], [246.9, 293.7, 370.0, 440.0], [196.0, 246.9, 293.7, 370.0], [220.0, 277.2, 329.6, 440.0]] },
-    { name: 'Soft Smile', sub: 'Cozy music-box progression that feels like sunlight.', chords: [[329.6, 392.0, 493.9, 587.3], [261.6, 329.6, 392.0, 493.9], [220.0, 261.6, 329.6, 440.0], [196.0, 246.9, 293.7, 392.0]] }
+  const songs = [
+    {
+      title: 'Mera Yaar',
+      sub: 'Gurnam Bhullar · Music by B Praak · Lyrics by Jaani (Lekh)',
+      ytId: 'QHJstKwI0Ic',
+      url: 'https://www.youtube.com/watch?v=QHJstKwI0Ic'
+    },
+    {
+      title: 'Barbaad',
+      sub: 'Jubin Nautiyal · The Rish (From Saiyaara)',
+      ytId: '0v5eHPfy5Lk',
+      url: 'https://www.youtube.com/watch?v=0v5eHPfy5Lk'
+    }
   ];
-  let currentTrack = 0;
-  let audioCtx = null;
-  let chordTimer = null;
-  let chordIdx = 0;
-  let isPlaying = false;
+  let currentSong = 0;
 
-  function playChord() {
-    if (!audioCtx || !isPlaying) return;
-    const freqs = tracks[currentTrack].chords[chordIdx % 4];
-    chordIdx++;
-    const now = audioCtx.currentTime;
-    freqs.forEach((f, idx) => {
-      const osc = audioCtx.createOscillator();
-      const gain = audioCtx.createGain();
-      osc.type = idx % 2 === 0 ? 'sine' : 'triangle';
-      osc.frequency.setValueAtTime(f, now + idx * 0.08);
-      gain.gain.setValueAtTime(0.0001, now + idx * 0.08);
-      gain.gain.exponentialRampToValueAtTime(0.032, now + idx * 0.08 + 0.12);
-      gain.gain.exponentialRampToValueAtTime(0.0001, now + idx * 0.08 + 1.85);
-      osc.connect(gain);
-      gain.connect(audioCtx.destination);
-      osc.start(now + idx * 0.08);
-      osc.stop(now + idx * 0.08 + 1.9);
+  function loadSong(idx, autoplay = false) {
+    currentSong = idx;
+    const s = songs[idx];
+    $$('.song-item').forEach((btn) => {
+      const active = Number(btn.dataset.song) === idx;
+      btn.classList.toggle('active', active);
+      btn.setAttribute('aria-selected', String(active));
     });
+    $('#nowPlayingTitle').textContent = s.title;
+    $('#nowPlayingSub').textContent = s.sub;
+    $('#nowPlayingStatus').textContent = autoplay ? `NOW PLAYING · 0${idx + 1}` : `SELECTED TRACK · 0${idx + 1}`;
+    $('#openSongLink').href = s.url;
+    const iframe = $('#ytPlayer');
+    if (iframe) {
+      iframe.src = `https://www.youtube.com/embed/${s.ytId}?rel=0${autoplay ? '&autoplay=1' : ''}`;
+      iframe.title = `${s.title} — ${s.sub}`;
+    }
+    const vinyl = $('#vinylDisc');
+    if (vinyl) vinyl.classList.toggle('spinning', autoplay);
   }
 
-  function stopAudio() {
-    isPlaying = false;
-    clearInterval(chordTimer);
-    $('#vinylDisc').classList.remove('spinning');
-    $('#vinylPlayBtn').textContent = '▶ Play Ambient Vibe';
-    $('#nowPlayingStatus').textContent = 'PAUSED · SELECT TRACK';
-  }
-
-  function startAudio() {
-    if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
-    if (audioCtx.state === 'suspended') audioCtx.resume();
-    isPlaying = true;
-    $('#vinylDisc').classList.add('spinning');
-    $('#vinylPlayBtn').textContent = '❚❚ Pause Vibe';
-    $('#nowPlayingStatus').textContent = `NOW PLAYING · 0${currentTrack + 1}`;
-    playChord();
-    chordTimer = setInterval(playChord, 2000);
-  }
-
-  $('#vinylPlayBtn')?.addEventListener('click', () => (isPlaying ? stopAudio() : startAudio()));
-  $$('.track-pill').forEach((btn) => {
+  $$('.song-item').forEach((btn) => {
     btn.addEventListener('click', () => {
-      $$('.track-pill').forEach((b) => b.classList.remove('active'));
-      btn.classList.add('active');
-      currentTrack = Number(btn.dataset.track);
-      chordIdx = 0;
-      $('#nowPlayingTitle').textContent = tracks[currentTrack].name;
-      $('#nowPlayingSub').textContent = tracks[currentTrack].sub;
-      if (isPlaying) { stopAudio(); startAudio(); }
+      loadSong(Number(btn.dataset.song), true);
+      showToast(`Playing "${songs[currentSong].title}" 🎵`);
     });
   });
 
+  $('#playCurrentSongBtn')?.addEventListener('click', () => {
+    loadSong(currentSong, true);
+    showToast(`Playing "${songs[currentSong].title}" 🎵`);
+  });
+
+  $('#switchSongBtn')?.addEventListener('click', () => {
+    const next = (currentSong + 1) % songs.length;
+    loadSong(next, true);
+    showToast(`Switched to "${songs[next].title}" 🎵`);
+  });
+
   // ===================================================================
-  // 15. 2027 BUCKET LIST (LOCALSTORAGE)
+  // 2027 BUCKET LIST (LOCALSTORAGE)
   // ===================================================================
   const bucketItems = [
-    'Click at least 10 museum-worthy photos of Shreya',
-    'Celebrate her upcoming birthday properly 🎂',
+    'Blast Mera Yaar & Barbaad on loop on a good drive',
+    'Have a peaceful evening outdoors under the trees',
     'Try a new aesthetic café together',
     'One spontaneous sunset walk with zero phones',
     'Endless chai & unfiltered baketi marathon',
@@ -602,11 +624,11 @@
   });
 
   // ===================================================================
-  // 16. APOLOGY COUPON BOOK
+  // APOLOGY COUPON BOOK
   // ===================================================================
   const coupons = [
     { id: 'c1', code: 'VOUCHER #01', title: 'Free Chai / Coffee', desc: 'Anytime you need a break or want to gossip for an hour.' },
-    { id: 'c2', code: 'VOUCHER #02', title: 'Unlimited Retakes', desc: 'Official photographer will re-click until the angle is 11/10.' },
+    { id: 'c2', code: 'VOUCHER #02', title: 'Aux Cord Privilege', desc: 'Your playlist rules — Mera Yaar & Barbaad guaranteed.' },
     { id: 'c3', code: 'VOUCHER #03', title: 'Instant Peace Treaty', desc: 'Valid whenever I say something silly — genuine sorry included.' },
     { id: 'c4', code: 'VOUCHER #04', title: 'One Food Treat', desc: 'Momos, dessert, or whatever craving wins that day.' },
     { id: 'c5', code: 'VOUCHER #05', title: 'Zero Arguing Pass', desc: 'You win the debate automatically. No appeals allowed.' },
@@ -634,7 +656,7 @@
         claimedCoupons.push(c.id);
         store.set('shreya_coupons_2027', claimedCoupons);
         renderCoupons();
-        launchConfetti(22);
+        launchLilyShower(18);
         showToast(`"${c.title}" redeemed! Screenshot for proof 😄`);
       });
       grid.appendChild(card);
@@ -643,14 +665,14 @@
   renderCoupons();
 
   // ===================================================================
-  // 17. BATCHMATE TRIVIA QUIZ
+  // BATCHMATE TRIVIA QUIZ
   // ===================================================================
   const quizData = [
     {
-      q: 'What is Shreya’s undeniable superpower in the doorway photo?',
-      opts: ['Making mustard yellow look like Vogue', 'Standing near wooden doors professionally', 'Both, obviously', 'Being mysterious'],
+      q: 'What is Shreya’s undeniable superpower in both gallery photos?',
+      opts: ['Making mustard yellow look like Vogue', 'Peace-sign smiles under the trees', 'Both, obviously', 'Being mysterious'],
       ans: 2,
-      fb: 'Correct! Zero debate, straight editorial perfection.'
+      fb: 'Correct! Zero debate, straight perfection.'
     },
     {
       q: 'What happens first in the official New Year message?',
@@ -659,16 +681,16 @@
       fb: 'Exactly — balance between heartfelt and chaotic!'
     },
     {
-      q: 'Whose birthday is coming up that has everyone excited?',
-      opts: ['My neighbor’s cat', 'Shreya ji (itni blush bhi mat kr)', 'Nobody’s', 'The calendar’s'],
+      q: 'Which two songs are on Shreya’s official 2027 soundtrack?',
+      opts: ['Nursery rhymes', 'Mera Yaar & Barbaad', 'Elevator music', 'Silence only'],
       ans: 1,
-      fb: 'Caught smiling again! Pre-birthday hype is real 🎂'
+      fb: 'Peak taste! Gurnam Bhullar, B Praak & Saiyaara vibes 🎵'
     },
     {
-      q: 'What is the official 2027 photography policy?',
-      opts: ['No photos allowed', 'Blurry selfies only', 'Lemme click some best photos (iykyk)', 'Passport size only'],
-      ans: 2,
-      fb: 'Iykyk — upgraded portfolio coming soon in 2027 📸'
+      q: 'What flower shower did this website bring just for her?',
+      opts: ['Plastic confetti', 'White Lilies', 'Cactus spines', 'Paper clips'],
+      ans: 1,
+      fb: 'Pure white lilies drifting all across 2027! 🤍'
     },
     {
       q: 'What’s the final guarantee for life ahead?',
@@ -691,7 +713,7 @@
         </div>
       `;
       $('#retryQuizBtn').addEventListener('click', () => { qIdx = 0; qScore = 0; renderQuiz(); });
-      if (qScore >= 4) launchConfetti(30);
+      if (qScore >= 4) launchLilyShower(26);
       return;
     }
     const item = quizData[qIdx];
@@ -725,12 +747,12 @@
   renderQuiz();
 
   // ===================================================================
-  // 18. VIRTUAL WISH JAR
+  // VIRTUAL WISH JAR
   // ===================================================================
   const defaultWishes = [
     'All the happiness & peace you truly deserve in 2027 💛',
-    'Unforgettable birthday celebration coming very soon 🎂',
-    'More beautiful memories, laughs & great clicks ✨'
+    'Soft days, white lilies & loud laughs all year 🤍',
+    'More beautiful memories & unforgettable moments ✨'
   ];
   let wishes = store.get('shreya_wishes_2027', defaultWishes);
 
@@ -766,12 +788,12 @@
     store.set('shreya_wishes_2027', wishes);
     input.value = '';
     renderJar();
-    launchConfetti(18);
+    launchLilyShower(16);
     showToast('Wish sealed inside the 2027 jar! ⭐');
   });
 
   // ===================================================================
-  // 19. COMPLIMENT DISPENSER (20 NOTES)
+  // COMPLIMENT DISPENSER
   // ===================================================================
   const compliments = [
     'Shreya, your smile literally turns stone steps into a movie poster.',
@@ -787,30 +809,30 @@
     'Thanks for making 2026 feel lighter and genuinely memorable.',
     'Certified main character energy without even trying too hard.',
     'You make simple moments feel like scenes worth keeping.',
-    'Future birthday girl glow is already loading at 92% ✨',
+    'White lily energy — calm, classic, and effortlessly bright 🤍',
     'There is genuinely nobody who pulls off effortless grace like you.',
     'Your sense of humor + dramatic reactions = undefeated combo.',
     'Hope 2027 treats you as kindly as you treat everyone around you.',
-    'Yes, you look great in photos — stop arguing with the photographer!',
+    'That peace-sign laugh under the trees belongs on a billboard.',
     'Stay exactly the way you are. No software update needed.',
     'Proud to have you as a batchmate and favorite homegirl, always!'
   ];
   let compIdx = 0;
   $('#nextCompBtn')?.addEventListener('click', () => {
     compIdx = (compIdx + 1) % compliments.length;
-    $('#compIndex').textContent = `NOTE #${String(compIdx + 1).padStart(2, '0')} / ${compliments.length}`;
+    $('#compIndex').textContent = `NOTE #${String(compIdx + 1).padStart(2, '0')}`;
     $('#compText').textContent = `"${compliments[compIdx]}"`;
   });
 
   // ===================================================================
-  // 20. 3D FLIP CARDS
+  // 3D FLIP CARDS
   // ===================================================================
   const flipPairs = [
     { front: '“I looked awkward in that photo.”', back: 'Literally looked like a golden-hour magazine cover on wooden steps.' },
-    { front: '“I’m not even blushing.”', back: 'Caught smiling from across the screen. Evidence submitted.' },
+    { front: '“Just a normal outdoor click.”', back: 'That peace-sign laugh under the trees instantly won 2026.' },
     { front: '“Just a normal year.”', back: 'Thanks to you, 2026 turned into a memory bank worth keeping.' },
     { front: '“Bas 5 minute mein aa rhi.”', back: 'Translation: we have time to finish half a chapter and two snacks.' },
-    { front: '“Maybe nobody remembers my birthday.”', back: 'We’re literally hyped BEFORE December even ended 🎂' },
+    { front: '“Pick any song.”', back: 'Correct answer is always Mera Yaar or Barbaad on repeat 🎵' },
     { front: '“Are you really gonna stick around?”', back: 'Life mein mujhe har time sath milega — zero fine print.' }
   ];
   const flipGrid = $('#flipGrid');
@@ -835,7 +857,7 @@
   });
 
   // ===================================================================
-  // 21. GOLD FOIL SCRATCH CARD
+  // GOLD FOIL SCRATCH CARD
   // ===================================================================
   const scratchCanvas = $('#scratchCanvas');
   const sCtx = scratchCanvas ? scratchCanvas.getContext('2d') : null;
@@ -853,7 +875,6 @@
     sCtx.fillStyle = grad;
     sCtx.fillRect(0, 0, scratchCanvas.width, scratchCanvas.height);
 
-    // Subtle diagonal foil sheen
     sCtx.strokeStyle = 'rgba(255,255,255,0.22)';
     sCtx.lineWidth = 2;
     for (let x = -240; x < 760; x += 28) {
@@ -889,8 +910,8 @@
       if (clear / (data.length / 40) > 0.45) {
         scratchDone = true;
         sCtx.clearRect(0, 0, scratchCanvas.width, scratchCanvas.height);
-        launchConfetti(30);
-        showToast('Secret 2027 blessing unlocked! 💛');
+        launchLilyShower(30);
+        showToast('Secret 2027 blessing unlocked! 🤍');
       }
     }
   }
@@ -904,14 +925,14 @@
   }
 
   // ===================================================================
-  // 22. FORTUNE COOKIE
+  // FORTUNE COOKIE
   // ===================================================================
   const fortunes = [
-    'Your next big smile is closer than you think — and your birthday cake too.',
+    'Your next big smile is closer than you think — peace signs ready.',
     '2027 will reward the brave ideas you almost kept to yourself.',
-    'An unforgettable candid photo is waiting for good evening sunlight.',
+    'A late evening drive with Mera Yaar playing will heal half your stress.',
     'Unexpected good news arrives right when you stop overthinking it.',
-    'This year brings softer mornings, louder laughs, and zero fake energy.',
+    'This year brings softer mornings, louder laughs, and white lily vibes.',
     'Someone owes you a chai treat. Collect with full confidence.',
     'The best memories of 2027 haven’t even been planned yet!'
   ];
@@ -931,15 +952,15 @@
   });
 
   // ===================================================================
-  // 23. STICKY NOTE WALL ("YAAD AANE SE BATA DUNGA")
+  // STICKY NOTE WALL ("YAAD AANE SE BATA DUNGA")
   // ===================================================================
   const defaultNotes = [
     { text: 'Aur kuch bolna tha… still loading inside my brain 🧠', meta: 'NOTE #01 · PENDING', cls: 'sn-yellow' },
-    { text: 'Reminder: don’t dodge the camera in 2027 (iykyk) 📸', meta: 'NOTE #02 · IMPORTANT', cls: 'sn-blush' },
-    { text: 'Birthday countdown hype officially active! 🎂', meta: 'NOTE #03 · EXCITED', cls: 'sn-cream' },
+    { text: 'Mera Yaar & Barbaad officially locked as the 2027 soundtrack 🎵', meta: 'NOTE #02 · VIBES', cls: 'sn-blush' },
+    { text: 'Here’s a permanent white lily shower whenever you need one 🤍', meta: 'NOTE #03 · SOFT', cls: 'sn-cream' },
     { text: 'Sorry agar kabhi kuch glt bola/kiya ho — always genuine 💛', meta: 'NOTE #04 · HEART', cls: 'sn-sage' }
   ];
-  let wallNotes = store.get('shreya_wall_2027', defaultNotes);
+  let wallNotes = store.get('shreya_wall_2027_v2', defaultNotes);
 
   function renderWall() {
     const wall = $('#stickyWall');
@@ -968,12 +989,9 @@
       meta: `PINNED BY SHREYA · #${String(wallNotes.length + 1).padStart(2, '0')}`,
       cls: clsList[wallNotes.length % clsList.length]
     });
-    store.set('shreya_wall_2027', wallNotes);
+    store.set('shreya_wall_2027_v2', wallNotes);
     input.value = '';
     renderWall();
     showToast('Pinned right onto the board! 📌');
   });
-
-  // Gentle welcome burst on first load
-  setTimeout(() => triggerFireworks(2), 650);
 })();
