@@ -201,8 +201,9 @@
     entries.forEach((e) => {
       if (e.isIntersecting) e.target.classList.add('visible');
     });
-  }, { threshold: 0.12 });
+  }, { threshold: 0.04 });
   $$('.reveal').forEach((el) => revealObs.observe(el));
+  $$('.hero .reveal').forEach((el) => el.classList.add('visible'));
 
   const secObs = new IntersectionObserver((entries) => {
     entries.forEach((e) => {
@@ -455,7 +456,8 @@
       const mid = (a1 + a2) / 2;
       const tx = cx + (r * 0.62) * Math.cos(mid);
       const ty = cy + (r * 0.62) * Math.sin(mid);
-      const deg = (mid * 180) / Math.PI;
+      let deg = (mid * 180) / Math.PI;
+      if (Math.cos(mid) < 0) deg += 180;
       wheelSvg.innerHTML += `
         <path d="M${cx},${cy} L${x1.toFixed(1)},${y1.toFixed(1)} A${r},${r} 0 0,1 ${x2.toFixed(1)},${y2.toFixed(1)} Z" fill="${sl.color}" stroke="#FFFDF8" stroke-width="2" />
         <text x="${tx.toFixed(1)}" y="${ty.toFixed(1)}" fill="${sl.text}" font-family="Plus Jakarta Sans, sans-serif" font-size="11.5" font-weight="700" text-anchor="middle" dominant-baseline="middle" transform="rotate(${deg.toFixed(1)}, ${tx.toFixed(1)}, ${ty.toFixed(1)})">${sl.label}</text>
