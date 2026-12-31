@@ -1,0 +1,444 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Happy New Year 2027, Sana ✨ | The Kiara Era Continues</title>
+  <meta name="description" content="A vibrant coral-and-gold New Year 2027 keepsake for Sana — friend since 2024, featuring her Kiara journey, playful chubby ragebait meter, butterflies, and a heartfelt message." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600;700&family=JetBrains+Mono:wght@400;600&family=Playfair+Display:ital,wght@0,500;0,700;1,400;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🦋</text></svg>" />
+</head>
+<body class="locked">
+  <canvas id="sparkCanvas" aria-hidden="true"></canvas>
+  <div id="butterflyLayer" aria-hidden="true"></div>
+
+  <!-- ================================================================
+       CORAL-GOLD PREMIERE ENTRY CURTAIN
+  ================================================================= -->
+  <div class="premiere-entry" id="premiereEntry" role="dialog" aria-modal="true" aria-label="Welcome to 2027, Sana">
+    <div class="velvet v-left" aria-hidden="true"></div>
+    <div class="velvet v-right" aria-hidden="true"></div>
+    <div class="spotlight" aria-hidden="true"></div>
+    <div class="entry-card">
+      <span class="entry-tag mono">EST. 2024 · KIARA EDITION 2027</span>
+      <div class="entry-emblem" aria-hidden="true">🦋</div>
+      <h1 class="entry-head">For <span class="it-serif">Sana</span></h1>
+      <p class="entry-sub">Lights, sparkles, and your Kiara journey still glowing. Ready for 2027?</p>
+      <button class="btn-premiere" id="openPremiereBtn">
+        <span>Start the Premiere</span>
+        <span aria-hidden="true">✦</span>
+      </button>
+      <span class="entry-note mono">TAP TO RELEASE BUTTERFLIES &amp; GOLD SPARKS</span>
+    </div>
+  </div>
+
+  <!-- Floating Nav -->
+  <header class="top-nav">
+    <a href="#hero" class="nav-logo">
+      <span class="logo-dot"></span>
+      <span>Sana · 2027</span>
+    </a>
+    <div class="nav-bar"><div class="nav-fill" id="navFill"></div></div>
+    <div class="nav-actions">
+      <button class="nav-pill" id="navFlyBtn" title="Butterfly Shower">🦋 <span class="hide-sm">Butterflies</span></button>
+      <button class="nav-pill" id="navSparkBtn" title="Gold Sparks">🥂 <span class="hide-sm">Cheers</span></button>
+      <button class="nav-pill gold" id="menuBtn" aria-expanded="false" aria-controls="drawer">Menu</button>
+    </div>
+  </header>
+
+  <div class="drawer-bg" id="drawerBg" hidden></div>
+  <aside class="drawer" id="drawer" hidden aria-label="Navigation menu">
+    <div class="drawer-head">
+      <div>
+        <span class="mono sm-gold">SINCE 2024</span>
+        <h3>Chapters</h3>
+      </div>
+      <button class="x-btn" id="drawerX" aria-label="Close">✕</button>
+    </div>
+    <nav class="drawer-links" id="drawerLinks"></nav>
+  </aside>
+
+  <main>
+    <!-- ================================================================
+         01. HERO — THE KIARA ERA MAGAZINE COVER
+    ================================================================= -->
+    <section id="hero" class="hero sec-track" data-title="The Premiere">
+      <div class="glow glow-1" aria-hidden="true"></div>
+      <div class="glow glow-2" aria-hidden="true"></div>
+      <div class="container hero-grid">
+        <div class="hero-copy reveal visible">
+          <span class="pill-gold mono">FRIENDS SINCE 2024 · HAPPY NEW YEAR 2027</span>
+          <h1 class="hero-title">
+            Shine Bright,<br />
+            <span class="it-serif gold-grad">Sana</span>
+            <span class="b-ic" aria-hidden="true">🦋</span>
+          </h1>
+          <p class="hero-lead">
+            New year, fresh glow, bigger dreams — and yes, <strong>your Kiara journey is still on</strong>. Here's a vibrant coral corner of the internet made just for my favorite 2024-onwards homegirl.
+          </p>
+          <div class="cta-row">
+            <a href="#message" class="btn-gold">Read Your Message 💌</a>
+            <button class="btn-coral" id="heroFlyBtn">🦋 Butterfly Shower</button>
+            <button class="btn-outline" id="heroCheerBtn">🥂 Champagne Sparks</button>
+          </div>
+          <div class="hero-meta mono">
+            <span><strong>SINCE:</strong> 2024</span>
+            <span>·</span>
+            <span><strong>ERA:</strong> Kiara 2027</span>
+            <span>·</span>
+            <span><strong>STATUS:</strong> Certified Iconic</span>
+          </div>
+        </div>
+
+        <!-- Magazine Cover Card -->
+        <div class="mag-wrap reveal visible">
+          <div class="mag-card">
+            <div class="mag-top mono">
+              <span>KIARA ISSUE</span>
+              <span>JAN · 2027</span>
+            </div>
+            <div class="mag-brand">SANA</div>
+            <div class="mag-center">
+              <div class="mag-butterfly">🦋</div>
+              <p class="hand mag-quote">"Ager bochor chhar,<br />2027 ta tor hobe!"</p>
+            </div>
+            <div class="mag-lines">
+              <div><span class="mono">FEATURE</span><strong>3 Years of Surviving My Ragebait</strong></div>
+              <div><span class="mono">SPECIAL</span><strong>Happiest Year Loading...</strong></div>
+            </div>
+          </div>
+          <div class="sticker s-1 hand">chubby? (jk don't kill me) 😄</div>
+          <div class="sticker s-2 mono">EST. 2024</div>
+        </div>
+      </div>
+
+      <div class="ticker" aria-hidden="true">
+        <div class="ticker-track">
+          <span>HAPPY NEW YEAR 2027 SANA ✦</span>
+          <span>THE KIARA JOURNEY IS STILL ON ✦</span>
+          <span>FRIENDS SINCE 2024 ✦</span>
+          <span>HAPPIEST HOK EI YEAR TA ✦</span>
+          <span>CHUBBY RAGEBAIT LEGEND ✦</span>
+          <span>HAPPY NEW YEAR 2027 SANA ✦</span>
+          <span>THE KIARA JOURNEY IS STILL ON ✦</span>
+          <span>FRIENDS SINCE 2024 ✦</span>
+          <span>HAPPIEST HOK EI YEAR TA ✦</span>
+          <span>CHUBBY RAGEBAIT LEGEND ✦</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         02. LIVE COUNTDOWN + FRIENDSHIP SINCE 2024
+    ================================================================= -->
+    <section id="countdown" class="sec sec-dark sec-track" data-title="Countdown">
+      <div class="container narrow center reveal">
+        <span class="pill-gold mono">MIDNIGHT &amp; MILESTONES</span>
+        <h2 id="cdHead">Counting Down to <span class="it-serif gold-grad">2027</span></h2>
+        <p id="cdSub" class="muted">Stepping into another chapter of chaos, laughs, and pure happiness.</p>
+
+        <div class="cd-grid">
+          <div class="cd-tile"><span class="cd-num mono" id="cdD">00</span><span class="cd-lbl mono">DAYS</span></div>
+          <div class="cd-tile"><span class="cd-num mono" id="cdH">00</span><span class="cd-lbl mono">HOURS</span></div>
+          <div class="cd-tile"><span class="cd-num mono" id="cdM">00</span><span class="cd-lbl mono">MINS</span></div>
+          <div class="cd-tile"><span class="cd-num mono" id="cdS">00</span><span class="cd-lbl mono">SECS</span></div>
+        </div>
+
+        <div class="since-strip mono">
+          <span>🤝 FRIENDSHIP UPTIME (SINCE 2024):</span>
+          <strong id="daysSince2024">730+</strong>
+          <span>DAYS &amp; COUNTING</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         03. OFFICIAL MESSAGE (EXACT PHRASE + HEARTFELT EXTRA LINES)
+    ================================================================= -->
+    <section id="message" class="sec sec-ivory sec-track" data-title="The Message">
+      <div class="container narrow reveal">
+        <div class="sec-head center">
+          <span class="pill-em mono">FROM 2024 TO 2027</span>
+          <h2 class="ink">A Note for <span class="it-serif em-accent">Sana</span></h2>
+          <p class="ink-muted">Leaving heavy stuff in 2026, stepping straight into your happiest year.</p>
+        </div>
+
+        <div class="msg-tools">
+          <button class="tool-chip" id="sealBtn">💌 Seal / Unfold Letter</button>
+          <button class="tool-chip" id="hlBtn">✨ Highlight Core Lines</button>
+        </div>
+
+        <article class="letter-sheet" id="letterSheet">
+          <div class="letter-badge mono">DEC 31 · 2026<br />FOR: SANA</div>
+          <p class="hand letter-sal">Hey Sana (my favorite ragebait victim 😄),</p>
+          <div class="letter-text">
+            <p>Happy New Year to one of the most constant and unforgettable friends I've had since <strong>2024</strong>! Seriously, from random talks to full-power chaos, you've somehow survived all my teasing and still stuck around — respect honestly.</p>
+            <p><span class="core-hl">your kiara journey is still on and ja kichu hoyeche ager bochor ota ar mone koris na and happiest hok ei year ta tor jnno</span> — I really mean every single word of that. Leave every rough moment, overthinking spiral, and heavy day right behind in 2026.</p>
+            <p>You deserve mornings that feel peaceful, wins that make you super proud, people who genuinely cherish you, and laughter that makes your cheeks hurt. Never forget how strong, kind, and iconic you actually are.</p>
+            <p>And obviously, I'll still be right here in 2027 cheering the loudest for your dreams, listening to every story, reminding you not to look back — and okay fine, maybe calling you <strong>chubby</strong> once in a while just to keep tradition alive! 😂 Stay happy, keep glowing, and make 2027 truly yours.</p>
+          </div>
+          <div class="letter-sig">
+            <div>
+              <p class="hand sig-top">Always in your corner since 2024,</p>
+              <p class="hand sig-name">Your Official Ragebait Partner ✨</p>
+            </div>
+            <button class="gold-seal" id="stampBtn" title="Stamp with gold">S · 27</button>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         04. THE "CHUBBY" RAGEBAIT METER (PLAYFUL INSIDE JOKE)
+    ================================================================= -->
+    <section id="ragebait" class="sec sec-dark sec-track" data-title="Ragebait Test">
+      <div class="container narrow center reveal">
+        <span class="pill-gold mono">TRADITION SINCE 2024</span>
+        <h2>The Official <span class="it-serif gold-grad">Chubby</span> Ragebait Button</h2>
+        <p class="muted">Warning: pressing this button may trigger Sana's classic annoyed-yet-laughing reaction.</p>
+
+        <div class="rage-card">
+          <div class="rage-emoji" id="rageEmoji">😇</div>
+          <h3 id="rageTitle">Completely Innocent Mode</h3>
+          <p id="rageMsg" class="muted">Zero ragebait detected... for now. Tap at your own risk!</p>
+          <div class="rage-meter"><div class="rage-fill" id="rageFill"></div></div>
+          <div class="rage-stats mono">RAGE LEVEL: <span id="ragePct">0%</span> · TAPS: <span id="rageTaps">0</span></div>
+          <div class="cta-row center" style="justify-content:center;margin-top:1.2rem;margin-bottom:0;">
+            <button class="btn-coral" id="rageBtn">😈 Say the Word</button>
+            <button class="btn-outline" id="peaceBtn">🏳️ Offer Momos &amp; Peace</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         05. 2024 → 2027 FRIENDSHIP TIMELINE
+    ================================================================= -->
+    <section id="timeline" class="sec sec-ivory sec-track" data-title="Our Timeline">
+      <div class="container narrow reveal">
+        <div class="sec-head center">
+          <span class="pill-em mono">THE ARCHIVE</span>
+          <h2 class="ink">From <span class="it-serif em-accent">2024</span> to Now</h2>
+        </div>
+        <div class="tl">
+          <div class="tl-row"><span class="tl-dot"></span><span class="mono tl-yr">2024</span><h3>Day One: Friendship Unlocked</h3><p>The year this chaos officially began — best accidental win of 2024.</p></div>
+          <div class="tl-row"><span class="tl-dot"></span><span class="mono tl-yr">2025</span><h3>Peak Teasing &amp; Laughs</h3><p>Inside jokes multiplied, "chubby" became an art form, and trust got locked in.</p></div>
+          <div class="tl-row"><span class="tl-dot"></span><span class="mono tl-yr">2026</span><h3>Lessons Left Behind</h3><p>Whatever hurt or felt heavy this year stays in 2026 — ja kichu hoyeche ota ar mone koris na.</p></div>
+          <div class="tl-row tl-gold"><span class="tl-dot"></span><span class="mono tl-yr">2027 ✦</span><h3>The Kiara Era Continues</h3><p>Fresh spotlight, softer peace, proud milestones, and the happiest year yet for you, Sana!</p></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         06. SANA'S 2026 → 2027 GLOW STATS
+    ================================================================= -->
+    <section id="stats" class="sec sec-dark sec-track" data-title="Glow Stats">
+      <div class="container reveal">
+        <div class="sec-head center">
+          <span class="pill-gold mono">VERIFIED FACTS</span>
+          <h2>Sana's <span class="it-serif gold-grad">Highlight Reel</span></h2>
+        </div>
+        <div class="grid-3">
+          <div class="card-em"><span class="mono tag-g">STAT 01</span><div class="big-num">2024</div><h3>Year We Met</h3><p>Still going strong years later with zero drop in vibes.</p></div>
+          <div class="card-em"><span class="mono tag-g">STAT 02</span><div class="big-num">100%</div><h3>Kiara Potential</h3><p>Main-character story still unfolding — best scenes ahead.</p></div>
+          <div class="card-em"><span class="mono tag-g">STAT 03</span><div class="big-num">999+</div><h3>Ragebait Moments</h3><p>And you still haven't blocked me. True friendship right there.</p></div>
+          <div class="card-em"><span class="mono tag-g">STAT 04</span><div class="big-num">0</div><h3>Bad Vibes Allowed</h3><p>Leaving every ounce of 2026 stress right at the door.</p></div>
+          <div class="card-em"><span class="mono tag-g">STAT 05</span><div class="big-num">Golden</div><h3>Heart Rating</h3><p>Always real, always warm, always worth cheering for.</p></div>
+          <div class="card-em"><span class="mono tag-g">STAT 06</span><div class="big-num">∞</div><h3>2027 Happiness</h3><p>Manifesting the absolute happiest year for you, Sana.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         07. OPEN-WHEN ENVELOPES
+    ================================================================= -->
+    <section id="envelopes" class="sec sec-ivory sec-track" data-title="Open-When Notes">
+      <div class="container reveal">
+        <div class="sec-head center">
+          <span class="pill-em mono">SEALED FOR 2027</span>
+          <h2 class="ink"><span class="it-serif em-accent">Open When...</span></h2>
+          <p class="ink-muted">Six pocket notes whenever you need a smile or pep talk.</p>
+        </div>
+        <div class="grid-3" id="envGrid">
+          <button class="env-btn" data-k="past"><span>🕊️</span><strong>You remember 2026 stuff</strong><small class="mono">TAP TO OPEN</small></button>
+          <button class="env-btn" data-k="kiara"><span>🎬</span><strong>You need Kiara energy</strong><small class="mono">TAP TO OPEN</small></button>
+          <button class="env-btn" data-k="mad"><span>😤</span><strong>I called you chubby again</strong><small class="mono">TAP TO OPEN</small></button>
+          <button class="env-btn" data-k="stress"><span>☕</span><strong>Life feels overwhelming</strong><small class="mono">TAP TO OPEN</small></button>
+          <button class="env-btn" data-k="win"><span>🥂</span><strong>Something awesome happens</strong><small class="mono">TAP TO OPEN</small></button>
+          <button class="env-btn" data-k="always"><span>🤝</span><strong>You wonder if I'm around</strong><small class="mono">TAP TO OPEN</small></button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         08. SPIN THE WHEEL — 2027 PLANS
+    ================================================================= -->
+    <section id="wheel" class="sec sec-dark sec-track" data-title="Plans Wheel">
+      <div class="container reveal">
+        <div class="sec-head center">
+          <span class="pill-gold mono">DESTINY DECIDES</span>
+          <h2>2027 <span class="it-serif gold-grad">Hangout Wheel</span></h2>
+        </div>
+        <div class="wheel-grid">
+          <div class="wheel-wrap">
+            <div class="wheel-ptr">▼</div>
+            <svg id="sanaWheel" viewBox="0 0 360 360" class="wheel-svg"></svg>
+            <button class="wheel-ctr" id="spinBtn">SPIN</button>
+          </div>
+          <div class="wheel-out">
+            <span class="mono sm-gold">OFFICIAL 2027 PLAN</span>
+            <h3 id="wTitle" class="it-serif">Spin to reveal!</h3>
+            <p id="wDesc" class="muted">Screenshot whatever it lands on — legally binding treat/plan.</p>
+            <button class="btn-gold" id="spinBtn2">✦ Spin Again</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         09. 2027 BUCKET LIST
+    ================================================================= -->
+    <section id="bucket" class="sec sec-ivory sec-track" data-title="Bucket List">
+      <div class="container narrow reveal">
+        <div class="sec-head split">
+          <div>
+            <span class="pill-em mono">CHECKLIST</span>
+            <h2 class="ink">Sana's <span class="it-serif em-accent">2027 Bucket List</span></h2>
+          </div>
+          <div class="mono count-pill"><span id="bDone">0</span> / 8 DONE</div>
+        </div>
+        <div class="b-grid" id="bGrid"></div>
+        <div style="text-align:right;margin-top:0.9rem;">
+          <button class="quiet-btn mono" id="resetBucket">Reset list</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         10. ANTI-RAGEBAIT APOLOGY COUPONS (UNDO + RESET INCLUDED)
+    ================================================================= -->
+    <section id="coupons" class="sec sec-dark sec-track" data-title="Apology Coupons">
+      <div class="container reveal">
+        <div class="sec-head center">
+          <span class="pill-gold mono">COMPENSATION</span>
+          <h2>Anti-Ragebait <span class="it-serif gold-grad">Coupons</span></h2>
+          <p class="muted">Redeem anytime I tease too much — tapped by mistake? Hit Undo or Reset!</p>
+        </div>
+        <div class="grid-3" id="cGrid"></div>
+        <div class="center" style="margin-top:1.4rem;">
+          <button class="quiet-btn light mono" id="resetCoupons">Reset all coupons</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         11. THE SANA VIBE QUIZ
+    ================================================================= -->
+    <section id="quiz" class="sec sec-ivory sec-track" data-title="Mini Quiz">
+      <div class="container narrow reveal">
+        <div class="sec-head center">
+          <span class="pill-em mono">TRIVIA</span>
+          <h2 class="ink">The <span class="it-serif em-accent">Sana</span> Quiz</h2>
+        </div>
+        <div class="quiz-box" id="quizBox"></div>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         12. HYPE MIRROR / COMPLIMENT DISPENSER
+    ================================================================= -->
+    <section id="mirror" class="sec sec-dark sec-track" data-title="Hype Mirror">
+      <div class="container narrow center reveal">
+        <span class="pill-gold mono">KIARA MODE</span>
+        <h2>The <span class="it-serif gold-grad">Hype Mirror</span></h2>
+        <div class="mirror-box">
+          <span class="mono sm-gold" id="mIdx">NOTE #01</span>
+          <p id="mText" class="it-serif">"Sana, your comeback era in 2027 is going to make jaws drop."</p>
+          <button class="btn-gold" id="mBtn">✨ Next Hype Note</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         13. CORAL-GOLD SCRATCH CARD
+    ================================================================= -->
+    <section id="scratch" class="sec sec-ivory sec-track" data-title="Scratch Card">
+      <div class="container narrow center reveal">
+        <span class="pill-em mono">SECRET BLESSING</span>
+        <h2 class="ink">Scratch for a <span class="it-serif em-accent">2027 Wish</span></h2>
+        <div class="scratch-wrap">
+          <div class="scratch-secret">
+            <span class="mono sm-gold">UNLOCKED 🦋</span>
+            <p class="it-serif">Ager bochorer sob kichu bhule ja, Sana — 2027 shudhu hasi, shanti, ar boro boro wins niye ashuk. Happiest hok ei year ta tor jnno! 💛</p>
+          </div>
+          <canvas id="foilCanvas" width="520" height="230" aria-label="Scratch off gold foil"></canvas>
+        </div>
+        <button class="btn-outline-dark btn-sm" id="refoilBtn">↺ Re-foil Card</button>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         14. CINEMA FORTUNE TICKET
+    ================================================================= -->
+    <section id="ticket" class="sec sec-dark sec-track" data-title="Fortune Ticket">
+      <div class="container narrow center reveal">
+        <span class="pill-gold mono">ADMIT ONE · 2027</span>
+        <h2>Your <span class="it-serif gold-grad">Kiara Fortune Ticket</span></h2>
+        <button class="cinema-ticket" id="ticketBtn">
+          <span class="mono tk-top">PREMIERE TICKET · ROW 2027 · SEAT A1</span>
+          <p id="tkText" class="it-serif">Tap this golden ticket to print your 2027 movie prophecy!</p>
+          <span class="mono tk-bot" id="tkNum">TICKET #2024-27</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         15. GUESTBOOK WALL
+    ================================================================= -->
+    <section id="wall" class="sec sec-ivory sec-track" data-title="Notes Wall">
+      <div class="container reveal">
+        <div class="sec-head center">
+          <span class="pill-em mono">GUESTBOOK</span>
+          <h2 class="ink">Sana's <span class="it-serif em-accent">2027 Wall</span></h2>
+          <p class="ink-muted">Pin a note, a promise, or a comeback line for me right here!</p>
+        </div>
+        <div class="wall-grid" id="wallGrid"></div>
+        <form id="wallForm" class="wall-form">
+          <input type="text" id="wallInput" maxlength="110" placeholder="Pin a note or clapback, Sana..." />
+          <button type="submit" class="btn-gold">📌 Pin Note</button>
+        </form>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         16. CLOSING TOAST
+    ================================================================= -->
+    <footer id="finale" class="finale sec-track" data-title="Finale">
+      <div class="container narrow center reveal">
+        <span class="pill-gold mono">CURTAIN CALL</span>
+        <h2 class="finale-title">Happiest <span class="it-serif gold-grad">2027</span>,<br />Sana! 🦋</h2>
+        <p class="muted finale-copy">Three years of friendship strong (since 2024!) — leave the past behind, keep your Kiara journey glowing, and know you'll always have a hype friend cheering for you.</p>
+        <div class="cta-row center" style="justify-content:center;">
+          <button class="btn-gold" id="finCheerBtn">🥂 Finale Sparks</button>
+          <button class="btn-coral" id="finFlyBtn">🦋 Butterfly Shower</button>
+          <button class="btn-outline" id="replayBtn">🎭 Replay Premiere</button>
+        </div>
+        <div class="foot-tag mono">MADE WITH 💛 &amp; 🦋 FOR SANA · FRIENDS SINCE 2024</div>
+      </div>
+    </footer>
+  </main>
+
+  <div class="modal-bg" id="modalBg" hidden>
+    <div class="modal-box" role="dialog" aria-modal="true">
+      <button class="x-btn modal-x" id="modalX" aria-label="Close">✕</button>
+      <div id="modalBody"></div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="script.js"></script>
+</body>
+</html>
