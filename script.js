@@ -634,7 +634,7 @@
     { id: 'c5', code: 'VOUCHER #05', title: 'Zero Arguing Pass', desc: 'You win the debate automatically. No appeals allowed.' },
     { id: 'c6', code: 'VOUCHER #06', title: 'Always-On Support', desc: 'Good days, chaotic days, tough days — har time sath milega.' }
   ];
-  let claimedCoupons = store.get('shreya_coupons_2027', []);
+  let claimedCoupons = store.get('shreya_coupons_2027_v2', []);
 
   function renderCoupons() {
     const grid = $('#couponGrid');
@@ -650,19 +650,32 @@
           <h3>${c.title}</h3>
           <p>${c.desc}</p>
         </div>
-        <button class="btn ${done ? 'btn-ghost' : 'btn-primary'} btn-sm" ${done ? 'disabled' : ''}>${done ? 'Already Claimed' : 'Redeem Coupon'}</button>
+        <button class="btn ${done ? 'btn-ghost' : 'btn-primary'} btn-sm">${done ? '↺ Make Available Again' : 'Redeem Coupon'}</button>
       `;
       card.querySelector('button').addEventListener('click', () => {
-        claimedCoupons.push(c.id);
-        store.set('shreya_coupons_2027', claimedCoupons);
-        renderCoupons();
-        launchLilyShower(18);
-        showToast(`"${c.title}" redeemed! Screenshot for proof 😄`);
+        if (done) {
+          claimedCoupons = claimedCoupons.filter((id) => id !== c.id);
+          store.set('shreya_coupons_2027_v2', claimedCoupons);
+          renderCoupons();
+          showToast(`"${c.title}" is available to claim again!`);
+        } else {
+          claimedCoupons.push(c.id);
+          store.set('shreya_coupons_2027_v2', claimedCoupons);
+          renderCoupons();
+          launchLilyShower(18);
+          showToast(`"${c.title}" redeemed! Screenshot for proof 😄`);
+        }
       });
       grid.appendChild(card);
     });
   }
   renderCoupons();
+  $('#resetCouponsBtn')?.addEventListener('click', () => {
+    claimedCoupons = [];
+    store.set('shreya_coupons_2027_v2', claimedCoupons);
+    renderCoupons();
+    showToast('All coupons are available to claim again! ✨');
+  });
 
   // ===================================================================
   // BATCHMATE TRIVIA QUIZ
